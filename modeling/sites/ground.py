@@ -33,6 +33,10 @@ class Ground:
         """Below a point given as the model's east and north."""
         return self.at(self.site.x + point[0], self.site.z - point[1])
 
+    def stand(self, model, x, z, heading=90):
+        """A frame on the ground whose front, -y, looks that way: 0 is east and 90 is south."""
+        return model.at(x - self.site.x, self.site.z - z, self.at(x, z), 90 - heading)
+
     def lowest(self, ring):
         return min(self.under(point) for point in ring)
 

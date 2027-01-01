@@ -57,11 +57,12 @@ import { readFacadeColors } from '../sources/facade-colors.ts'
 import { readOpenStreetMap, readStreetObjects } from '../sources/openstreetmap.ts'
 import { readSurfaceHeights } from '../sources/surface-heights.ts'
 import { horizonFile, landFile, placesFile, streetsFile } from './city-files.ts'
+import { fillPits, readDrawnSquares, redrawLand, replantSquares } from '../squares/drawn-squares.ts'
 import { tileFiles } from './tile-files.ts'
 
 const OUTPUT = join(import.meta.dirname, '../../public/city')
 
-const [map, elevation, cadastre, heightAt, plantHeightAt, photoAt, facades, modelled, venues, businesses, doors, described, monuments, objects] = await Promise.all([
+const [map, elevation, cadastre, heightAt, plantHeightAt, photoAt, facades, modelled, venues, businesses, doors, described, monuments, objects, squares] = await Promise.all([
   readOpenStreetMap(),
   readElevation(),
   readCadastre(),
@@ -76,13 +77,14 @@ const [map, elevation, cadastre, heightAt, plantHeightAt, photoAt, facades, mode
   readDescribedFacades(),
   readMonuments(),
   readStreetObjects(),
+  readDrawnSquares(),
 ])
 const landmarks = [...modelled, ...venues]
 const replaced = new Set(landmarks.flatMap(({ references }) => references))
 
 const sea = readSea(map)
-const land = readLand(map)
-const groundAt = naturalGround(elevation)
+const land = redrawLand(readLand(map), squares)
+const groundAt = fillPits(naturalGround(elevation), squares)
 const registered = cadastreOutlines(cadastre.parts)
 const standing = readBuildings(
   cadastre.buildings,
@@ -119,7 +121,7 @@ const occupied = new OccupiedGround([...buildings, ...landmarkGround, ...terrace
 const nearbyStreets = new NearbyStreets(streets)
 const isBuilt = (point: Point) => occupied.isBuilt(point)
 const isInside = (point: Point) => occupied.isInside(point)
-const surveyedTrees = findTrees(map, land, occupied, nearbyStreets, terrain, plantHeightAt)
+const surveyedTrees = replantSquares(findTrees(map, land, occupied, nearbyStreets, terrain, plantHeightAt), squares)
 const solidParts = landmarks.flatMap(({ collision }) => collision.map((ring) => ring.map(([x, z]) => ({ x, z }))))
 const mappedBarriers = readBarriers(map, nearbyStreets)
 const barriers = [...withoutModelled(mappedBarriers, solidParts), ...railShore(sea, nearbyStreets)]
@@ -127,7 +129,7 @@ const shops = sendHome(await correctShops(readShops(map, businesses, described, 
 /** Landmarks and venues have their own fronts in their models. */
 const needsFront = ({ name, home }: Shop) => !venues.some(({ shop }) => shop === name) && !(home && replaced.has(home))
 const shopfronts = placeShopfronts(shops.filter(needsFront), buildings)
-const surveyedFurniture = [...readFurniture(objects, nearbyStreets, monuments, isInside), ...furnishShopfronts(shopfronts, land, nearbyStreets, isBuilt)]
+const surveyedFurniture = [...readFurniture(objects, nearbyStreets, monuments, isInside), ...squares.flatMap(({ benches }) => benches), ...furnishShopfronts(shopfronts, land, nearbyStreets, isBuilt)]
 const isFree = (point: Point) => !nearbyStreets.isOnRoadway(point) && !isInside(point)
 const allFurniture = [...surveyedFurniture, ...lightStreets(streets, (point) => isFree(point) && !nearbyStreets.isStreetWithin(point, 0.25), [...surveyedTrees, ...surveyedFurniture, ...monuments])]
 const cars = parkPatrols(parkCars(land, nearbyStreets, isBuilt), map, streets, (point) => !nearbyStreets.isOnRoadway(point) && !isBuilt(point))

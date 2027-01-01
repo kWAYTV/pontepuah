@@ -26,4 +26,6 @@
  {"id": "xustos", "lat": 42.442841, "lon": -8.634378, "heading": 0, "radius": 0, "height": 1.3, "above": 0},
  {"id": "estela", "lat": 42.438696, "lon": -8.633541, "heading": 20, "radius": 0.85, "height": 6.2, "above": 0},
  {"id": "pontevedra-line", "lat": 42.439593, "lon": -8.634239, "heading": 80, "radius": 0, "height": 0.35, "above": 0},
- {"id": "folie", "lat": 42.441522, "lon": -8.634797, "heading": 90, "radius": 0, "height": 3.3, "above": 0}]
+ {"id": "folie", "lat": 42.441522, "lon": -8.634797, "heading": 90, "radius": 0, "height": 3.3, "above": 0},
+ {"id": "fonte-barcelos", "lat": 42.430981, "lon": -8.640277, "heading": 90, "radius": 2.9, "height": 4.4, "above": 0},
+ {"id": "arbore-barcelos", "lat": 42.430656, "lon": -8.640616, "heading": 90, "radius": 0.75, "height": 6.1, "above": 0}]

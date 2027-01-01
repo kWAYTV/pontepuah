@@ -2,10 +2,10 @@
 
 Pontevedra as a browser game: walk and drive through its real streets, on a computer or a phone.
 
-- 5 × 5 km with 8,507 stretches of street, about 29,600 building parts, 71,600 trees and 2,044 shopfronts with their real names
+- 5 × 5 km with 8,507 stretches of street, about 29,600 building parts, 71,600 trees and 2,042 shopfronts with their real names
 - Building heights measured by laser, roof colors from the aerial photo, and wall colors from the Cadastre's facade photos
-- 45 landmarks and 29 monuments modelled in Blender, from A Peregrina and San Francisco to Ravachol
-- El Búho Azul, PTV, The Groove House, Ánimas, Discoteca Tropicana, Sala Zennet, La Cueva, Cherry Club, Pool House and the shop Culebra Studio, open, with their rooms, lights and music
+- 50 landmarks and 31 monuments modelled in Blender, from A Peregrina and San Francisco to Ravachol
+- El Búho Azul, PTV, The Groove House, Ánimas, Discoteca Tropicana, Sala Zennet, La Cueva, Cherry Club, Pool House, Bar Celos and the shop Culebra Studio, open, with their rooms, lights and music
 - Car parks with cars to take, and benches, bus stops and terraces where they are in the city
 - People in the street who need a taxi or a delivery, a race over four bridges, and twenty hidden parrots
 - Galician and Spanish

@@ -58,7 +58,6 @@ const LEISURE: Record<string, LandKind> = {
 const STREAM_WIDTH: Record<string, number> = { stream: 1.5, canal: 5, river: 0 }
 const SMALLEST_AREA = 12
 
-/** Larger areas come first, so smaller ones are painted over them. */
 export function readLand(elements: MapElement[]): LandArea[] {
   const areas: LandArea[] = []
   for (const element of elements) {
@@ -73,7 +72,12 @@ export function readLand(elements: MapElement[]): LandArea[] {
   }
   return areas
     .filter(({ kind, ring }) => kind === 'stream' || area(ring) > SMALLEST_AREA)
-    .sort((a, b) => rank(b) - rank(a))
+    .sort(byArea)
+}
+
+/** Larger areas come first, so smaller ones are painted over them. */
+export function byArea(a: LandArea, b: LandArea): number {
+  return rank(b) - rank(a)
 }
 
 function rank({ kind, ring }: LandArea): number {

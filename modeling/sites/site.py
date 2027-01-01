@@ -17,6 +17,7 @@ class Site:
     deck: float | None = None
     floors: list = field(default_factory=list)
     rails: list = field(default_factory=list)
+    cellar: list = field(default_factory=list)
 
     def local(self, x, z):
         """A world point as the model's east and north."""
@@ -29,7 +30,7 @@ class Site:
         placement = {"id": model_id, "x": self.x, "z": self.z, "references": self.references, "collision": self.collision}
         if self.deck is not None:
             placement |= {"absoluteHeight": True, "deck": self.deck}
-        for name, shapes in (("floors", self.floors), ("rails", self.rails)):
+        for name, shapes in (("floors", self.floors), ("rails", self.rails), ("cellar", self.cellar)):
             if shapes:
                 placement[name] = shapes
         return placement

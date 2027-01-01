@@ -43,6 +43,11 @@ LANDMARKS = [
     "calasancio",
     "piscinas_campolongo",
     "explanada_cruz_caidos",
+    "praza_barcelos",
+    "parque_barcelos",
+    "rampa_barcelos_oeste",
+    "rampa_barcelos_leste",
+    "colexio_barcelos",
     "hospital_dominguez",
     "adeslas",
     "facultade_belas_artes",
@@ -58,8 +63,9 @@ MONUMENTS = [
     "cruceiro_campino", "fonte_nenos", "liberdade", "cruz_caidos", "alexandre_boveda", "manuel_quiroga",
     "muller_galinas", "fonte_peirao", "manuel_barreiro", "labirinto", "casina", "saavedra", "piramide", "xustos",
     "estela", "pontevedra_line", "folie",
+    "fonte_barcelos", "arbore_barcelos",
 ]
-VENUES = ["ptv", "buho_azul", "groove_house", "animas", "tropicana", "zennet", "la_cueva", "cherry_club", "pool_house", "culebra_studio"]
+VENUES = ["ptv", "buho_azul", "groove_house", "animas", "tropicana", "zennet", "la_cueva", "cherry_club", "pool_house", "culebra_studio", "bar_celos"]
 GROUPS = {"vehicles": VEHICLES, "props": PROPS, "monuments": MONUMENTS, "landmarks": LANDMARKS, "venues": VENUES}
 
 

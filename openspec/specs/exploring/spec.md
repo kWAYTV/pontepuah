@@ -31,7 +31,7 @@ People SHALL be able to walk on the terraces, stairs and courts of the landmarks
 - **THEN** they stand on the terrace of the church
 
 ### Requirement: Bars and shops with an inside
-El Búho Azul, PTV, The Groove House, Ánimas, Discoteca Tropicana, Sala Zennet, La Cueva, Cherry Club, Pool House and Culebra Studio SHALL have their doors open, with their real rooms, light and people inside. Music SHALL be heard inside, and muffled from the street.
+El Búho Azul, PTV, The Groove House, Ánimas, Discoteca Tropicana, Sala Zennet, La Cueva, Cherry Club, Pool House, Bar Celos and Culebra Studio SHALL have their doors open, with their real rooms, light and people inside. Music SHALL be heard inside, and muffled from the street.
 
 #### Scenario: Going into PTV
 - **WHEN** the player walks through its door and up the stairs
@@ -56,6 +56,14 @@ El Búho Azul, PTV, The Groove House, Ánimas, Discoteca Tropicana, Sala Zennet,
 #### Scenario: Walking into El Búho Azul
 - **WHEN** the player goes through the door
 - **THEN** the table football is in front of them, two slot machines are to the right, and a stone wall with a doorway divides the bar in two
+
+#### Scenario: Coffee at Bar Celos
+- **WHEN** the player walks between the terrace tables on the south side of the Praza de Barcelos and through the open glass
+- **THEN** they are in the bar, with the counter and its row of lamps on the right, tables on the left, and the flame of the sign on the wall at the end
+
+#### Scenario: Down a car park ramp
+- **WHEN** the player walks or drives down either ramp of the car park under the Praza de Barcelos
+- **THEN** they go below the square between concrete walls, as far as the closed gate
 
 #### Scenario: Shopping at Culebra Studio
 - **WHEN** the player walks past the snake painted on Rúa San Antoniño 4

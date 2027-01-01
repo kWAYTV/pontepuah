@@ -210,3 +210,14 @@ Nothing SHALL stand inside a monument, and the tables and parasols of terraces S
 #### Scenario: A terrace beside Ravachol
 - **WHEN** a bar next to a statue puts out tables
 - **THEN** none of them, nor their parasols, touch the statue or stand right beside it
+
+### Requirement: Drawn squares
+A square traced by hand from the aerial photo SHALL have its own paving, lawns, trees and benches, and the map and the survey SHALL add none of theirs to it.
+
+#### Scenario: The survey measures a car park ramp in a square
+- **WHEN** the ramp is marked as a pit in the drawing of the square
+- **THEN** the paving around it stays level
+
+#### Scenario: The survey takes a wall beside the square for a tree
+- **WHEN** the drawing has no tree there
+- **THEN** no tree stands there

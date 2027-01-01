@@ -9,6 +9,7 @@ import { paintYards } from './paint-yards.ts'
 
 /** Each colour channel says where something is: the roadway in red, where people walk in green, and paint or yards in blue. */
 const WALKING = '#00ff00'
+const NOT_WALKING = '#ff00ff'
 
 /** Pavements go on under the walls beside them, which are never as straight as the street. */
 const UNDER_WALLS = 1
@@ -36,8 +37,8 @@ export function paintSurfaces(
 
   const onGround = streets.filter(({ deck }) => !deck)
   paintYards(context, land, onGround)
+  paintSquares(context, land)
   context.fillStyle = context.strokeStyle = WALKING
-  for (const { kind, path } of land) if (kind === 'plaza') context.fill(path)
   for (const street of onGround) paintPavements(context, street)
   const roadways = onGround.filter((street) => !isShared(street))
   clearYards(context, roadways)
@@ -45,6 +46,17 @@ export function paintSurfaces(
 
   paintMarkings(context, roadways, crossings, TILE_SIZE / pixels)
   return canvas.transferToImageBitmap()
+}
+
+/** Squares are paved, except for the lawns and courts inside them. */
+function paintSquares(context: OffscreenCanvasRenderingContext2D, land: LandArea[]) {
+  for (const { kind, path } of land) {
+    if (kind === 'stream') continue
+    context.globalCompositeOperation = kind === 'plaza' ? 'lighten' : 'multiply'
+    context.fillStyle = kind === 'plaza' ? WALKING : NOT_WALKING
+    context.fill(path)
+  }
+  context.globalCompositeOperation = 'source-over'
 }
 
 function paintPavements(context: OffscreenCanvasRenderingContext2D, street: Street) {

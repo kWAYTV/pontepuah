@@ -14,7 +14,7 @@
     "inspect": "node inspection/walk-every-street.ts",
     "inspect:obstacles": "node inspection/find-road-obstacles.ts",
     "people": "node modeling/people/pack.ts",
-    "murals": "node modeling/murals/paint-buho-azul.ts && node modeling/murals/paint-groove-house.ts && node modeling/murals/paint-cherry-club.ts",
+    "murals": "node modeling/murals/paint-buho-azul.ts && node modeling/murals/paint-groove-house.ts && node modeling/murals/paint-cherry-club.ts && node modeling/murals/paint-culebra-studio.ts",
     "models": "blender -b --factory-startup -P modeling/export/build.py"
   },
   "dependencies": {

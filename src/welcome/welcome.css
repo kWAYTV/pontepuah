@@ -1,83 +1,112 @@
 .welcome {
+  --scene-height: max(44svh, 100vw / 4.8);
   position: fixed;
   z-index: 2;
-  inset: 0 auto 0 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: min(480px, 60vw);
-  padding: 24px 32px 24px max(32px, env(safe-area-inset-left));
-  background: var(--night);
+  inset: 0;
+  overflow: hidden;
+  background: var(--maroon);
   color: #fff;
 }
 
+.welcome-words {
+  position: absolute;
+  inset: 0 0 var(--scene-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--edge-top) var(--edge-right) 0 var(--edge-left);
+  text-align: center;
+}
+
 .welcome h1 {
-  font-size: min(84px, 11vw);
+  font-size: min(120px, 17vw, 16svh);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.045em;
 }
 
-.welcome > p {
+.welcome-tagline {
   font-size: 20px;
 }
 
 .welcome-action {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 12px 20px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
   min-height: 56px;
-  margin-top: 20px;
+  margin-top: min(24px, 3svh);
 }
 
-.welcome-action .button {
+.welcome-start {
   min-height: 56px;
   padding: 10px 30px 6px;
+  background: var(--granite);
+  color: var(--maroon);
   font-size: 20px;
 }
 
-.welcome-action progress {
-  width: min(320px, 100%);
-  height: 8px;
-  appearance: none;
-  border: 0;
-  border-radius: 4px;
-  overflow: hidden;
-  background: rgb(255 255 255 / 0.2);
-}
-
-.welcome-action progress::-webkit-progress-bar {
-  background: none;
-}
-
-.welcome-action progress::-webkit-progress-value {
-  background: #fff;
-}
-
-.welcome-action progress::-moz-progress-bar {
+.welcome-start:hover {
   background: #fff;
 }
 
 .welcome-credits {
-  align-self: start;
   min-height: 44px;
-  margin-top: 6px;
-  color: rgb(255 255 255 / 0.75);
+  margin-top: 4px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-@media (width < 560px) and (orientation: portrait) {
-  .welcome {
-    inset: auto 0 0;
-    width: auto;
-    padding: 28px 24px max(20px, env(safe-area-inset-bottom));
-    border-radius: 18px 18px 0 0;
+.welcome-scene {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--scene-height);
+}
+
+.welcome-scene > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+/* The deck of the bridge is 34% up the drawing. */
+.crossing-parrot {
+  --size: calc(var(--scene-height) * 0.2);
+  position: absolute;
+  bottom: 33.4%;
+  left: calc(16px + var(--crossed) * (100% - var(--size) - 32px));
+  width: var(--size);
+  transition: left 0.5s linear;
+}
+
+.crossing-parrot img {
+  display: block;
+  width: 100%;
+  transform-origin: 55% 100%;
+  animation: waddle 0.5s ease-in-out infinite alternate;
+}
+
+.crossing-parrot.standing img {
+  animation: none;
+}
+
+@keyframes waddle {
+  from {
+    transform: rotate(-5deg);
   }
 
-  .welcome h1 {
-    font-size: 17vw;
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crossing-parrot img {
+    animation: none;
   }
 }
 

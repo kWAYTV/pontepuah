@@ -5,13 +5,13 @@ the club's own photos. How they join, and how deep the club is, is a guess.
 """
 from math import cos, pi, sin
 
-from bars.bar import Bar
-from bars.club_furniture import decks, high_stool, loudspeaker, mirror_ball, photos, records, spotlight, table_lamp
-from bars.furniture import BLACK, DARK_WOOD, STEEL, bottles
-from bars.lamplight import Lights
-from bars.mural import Mural
-from bars.room import beside, flat_ceiling, flat_floor, plain_wall, plan_box, wall_frames
-from bars.strokes import flat_letters
+from venues.venue import Venue
+from venues.club_furniture import decks, high_stool, loudspeaker, mirror_ball, photos, records, spotlight, table_lamp
+from venues.furniture import BLACK, DARK_WOOD, STEEL, bottles
+from venues.lamplight import Lights
+from venues.mural import Mural
+from venues.room import beside, flat_ceiling, flat_floor, plain_wall, plan_box, wall_frames
+from venues.strokes import flat_letters
 from shapes.limbs import pipe
 from shapes.model import Model
 from shapes.outlines import rectangle
@@ -38,12 +38,12 @@ PURPLE, RED, BLUE, ORANGE = (0.62, 0.12, 1.0), (1.0, 0.1, 0.1), (0.12, 0.2, 1.0)
 NINE = [[(0.95, 1.2), (0.5, 0.95), (0.1, 1.35), (0.45, 1.9), (0.95, 1.55), (0.95, 0.9), (0.6, 0)]]
 TWO = [[(0.05, 1.5), (0.45, 1.9), (0.9, 1.5), (0.6, 0.8), (0, 0), (0.95, 0)]]
 
-BAR = Bar("The Groove House", [], (-65.76, -308.62), (-64.64, -314.27), door=(DOOR[0] + DOOR[1]) / 2)
+VENUE = Venue("The Groove House", [], (-65.76, -308.62), (-64.64, -314.27), door=(DOOR[0] + DOOR[1]) / 2)
 LEFT = beside(INSIDE[0], INSIDE[3])
 
 
 def build():
-    frame = BAR.frame()
+    frame = VENUE.frame()
     outside, room, glow = (Model(frame=frame.frame) for _ in range(3))
     mural = front(outside)
     lights = Lights(room, (0.05, 0.035, 0.07))
@@ -196,25 +196,25 @@ def dance_floor(room, glow, lights):
 
 def walkable():
     left, right, lintel = DOOR
-    BAR.opening([(-0.1, -0.3), (WIDTH + 0.1, -0.3), (WIDTH + 0.1, 0.25), (-0.1, 0.25)])
-    BAR.room(INSIDE, FLOOR, CEILING, [0.95, 0.5, 0.95])
-    BAR.floor(*((*p, FLOOR) for p in INSIDE))
-    BAR.floor((left, -0.7, 0.02), (right, -0.7, 0.02), (right, 0.36, FLOOR), (left, 0.36, FLOOR))
+    VENUE.opening([(-0.1, -0.3), (WIDTH + 0.1, -0.3), (WIDTH + 0.1, 0.25), (-0.1, 0.25)])
+    VENUE.room(INSIDE, FLOOR, CEILING, [0.95, 0.5, 0.95])
+    VENUE.floor(*((*p, FLOOR) for p in INSIDE))
+    VENUE.floor((left, -0.7, 0.02), (right, -0.7, 0.02), (right, 0.36, FLOOR), (left, 0.36, FLOOR))
     middle = 0.2
-    BAR.partition((0, middle), (left, middle), FOOT, TOP)
-    BAR.partition((right, middle), (WIDTH, middle), FOOT, TOP)
-    BAR.partition((left, middle), (right, middle), lintel, TOP)
+    VENUE.partition((0, middle), (left, middle), FOOT, TOP)
+    VENUE.partition((right, middle), (WIDTH, middle), FOOT, TOP)
+    VENUE.partition((left, middle), (right, middle), lintel, TOP)
     for a, b in ((INSIDE[1], INSIDE[2]), (INSIDE[2], INSIDE[3]), (INSIDE[3], INSIDE[0])):
-        BAR.partition(a, b, FOOT, CEILING)
-    BAR.obstacle(plan_box(LEFT, *COUNTER, 1.0, 1.65), FLOOR, 1.16)
-    BAR.obstacle(plan_box(LEFT, BOOTH[0], BOOTH[1], 0.5, 1.45), FLOOR, 1.1)
+        VENUE.partition(a, b, FOOT, CEILING)
+    VENUE.obstacle(plan_box(LEFT, *COUNTER, 1.0, 1.65), FLOOR, 1.16)
+    VENUE.obstacle(plan_box(LEFT, BOOTH[0], BOOTH[1], 0.5, 1.45), FLOOR, 1.1)
     for s in (COUNTER[0], BOOTH[1]):
-        BAR.partition(LEFT(s, 0), LEFT(s, 1.0), FLOOR, 1.16)
-    BAR.patron(*LEFT(5.2, 0.72), FLOOR, LEFT(5.2, 2))
-    BAR.patron(*LEFT(9.6, 0.5), FLOOR, LEFT(9.6, 2))
+        VENUE.partition(LEFT(s, 0), LEFT(s, 1.0), FLOOR, 1.16)
+    VENUE.patron(*LEFT(5.2, 0.72), FLOOR, LEFT(5.2, 2))
+    VENUE.patron(*LEFT(9.6, 0.5), FLOOR, LEFT(9.6, 2))
     for s in (3.1, 5.0, 5.7, 7.4):
-        BAR.patron(*LEFT(s, 2.05), FLOOR, LEFT(s, 1))
+        VENUE.patron(*LEFT(s, 2.05), FLOOR, LEFT(s, 1))
     for u, v, towards in ((4.3, 8.6, (5.0, 9.4)), (5.1, 9.5, (4.3, 8.6)), (3.9, 9.7, (3, 9.6)), (4.5, 10.8, (3.2, 10)), (5.4, 11.1, (4.5, 10.8)), (3.4, 11.5, (4.5, 10.8)), (4.9, 6.9, (4.5, 6.2)), (4.3, 6.1, (4.9, 6.9)), (4.3, 2.6, (4.1, 3.5))):
-        BAR.patron(u, v, FLOOR, towards)
+        VENUE.patron(u, v, FLOOR, towards)
     for u, v, towards in ((2.9, -1.2, (3.7, -1.5)), (3.8, -1.5, (2.9, -1.2)), (3.3, -2.0, (3.3, -1)), (0.3, -1.1, (-0.5, -1.4)), (-0.5, -1.5, (0.3, -1.1))):
-        BAR.patron(u, v, 0.0, towards)
+        VENUE.patron(u, v, 0.0, towards)

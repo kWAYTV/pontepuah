@@ -1,7 +1,7 @@
 """What stands in cafés by day."""
 from math import cos, pi, sin
 
-from bars.furniture import BLACK, STEEL
+from venues.furniture import BLACK, STEEL
 from shapes.limbs import limb
 from shapes.palette import WHITE, srgb
 from shapes.solids import beam, box, ellipsoid, lathe

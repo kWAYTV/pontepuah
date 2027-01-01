@@ -8,7 +8,7 @@ export interface Opening {
   top?: number
 }
 
-/** Takes away the walls that stand in the way of the bars with an inside, and leaves the floors above. */
+/** Takes away the walls that stand in the way of the venues with an inside, and leaves the floors above. */
 export function openGroundFloors(buildings: Building[], openings: Opening[]): Building[] {
   return buildings.map((building) => openings.reduce(openOne, building))
 }

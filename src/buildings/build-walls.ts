@@ -10,7 +10,7 @@ export interface WallShape {
   isCourtyard: boolean
   /** Walls that stand against another building. */
   blind: ReadonlySet<number>
-  /** Walls over a street or a bar, which start at `lintel`, above the floors that are open. */
+  /** Walls over a street or a venue, which start at `lintel`, above the floors that are open. */
   passages: ReadonlySet<number>
   openFloors: number
   lintel: number

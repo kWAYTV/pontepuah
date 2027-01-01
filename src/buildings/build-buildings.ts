@@ -12,7 +12,7 @@ import { addWallSegment } from './wall-segments.ts'
 import { colorOf, wallColor } from './building-looks.ts'
 
 const FOUNDATION = 1.5
-/** Street passages and bars take the whole floors that fit in this height, and at least one. */
+/** Street passages and venues take the whole floors that fit in this height, and at least one. */
 const PASSAGE = 3
 const THINNEST_ABOVE = 0.5
 const NO_WALLS: ReadonlySet<number> = new Set()

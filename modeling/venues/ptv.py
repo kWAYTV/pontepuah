@@ -4,11 +4,11 @@ The front, the bar and the lounge follow the pub's own photos. How its rooms joi
 """
 from math import cos, hypot, pi, sin
 
-from bars.bar import Bar, box_plan, cut, side
-from bars.furniture import BLACK, DARK_WOOD, STEEL, bar_stool, bottles, chesterfield, footstool, low_table, pendant_lamp, round_table, slot_machine, table_football
-from bars.lamplight import Lights
-from bars.stone_wall import stone_wall
-from bars.strokes import PTV, PTV_WIDTH, circle_line, flat_letters
+from venues.venue import Venue, box_plan, cut, side
+from venues.furniture import BLACK, DARK_WOOD, STEEL, bar_stool, bottles, chesterfield, footstool, low_table, pendant_lamp, round_table, slot_machine, table_football
+from venues.lamplight import Lights
+from venues.stone_wall import stone_wall
+from venues.strokes import PTV, PTV_WIDTH, circle_line, flat_letters
 from shapes.facades import iron_rail
 from shapes.model import Model
 from shapes.outlines import rectangle
@@ -32,7 +32,7 @@ CEILING_PAINT = srgb("c9c6c0")
 SCREEN = srgb("f4eef2")
 BLUE, GREEN, WARM = (0.02, 0.07, 1.0), (0.12, 1.0, 0.16), (1.0, 0.72, 0.4)
 
-BAR = Bar("Pub PTV", ["9180402NG2998S"], (-212.34, -183.1), (-219.31, -189.65), door=(DOOR[0] + DOOR[1]) / 2)
+VENUE = Venue("Pub PTV", ["9180402NG2998S"], (-212.34, -183.1), (-219.31, -189.65), door=(DOOR[0] + DOOR[1]) / 2)
 LEFT = (INSIDE[0], INSIDE[3])
 LEFT_LENGTH = hypot(LEFT[1][0] - LEFT[0][0], LEFT[1][1] - LEFT[0][1])
 
@@ -44,7 +44,7 @@ def by_left_wall(s, w):
 
 
 def build():
-    frame = BAR.frame()
+    frame = VENUE.frame()
     outside, room, glow = Model(frame=frame.frame), Model(frame=frame.frame), Model(frame=frame.frame)
     front(outside, glow)
     shell(outside)
@@ -338,45 +338,45 @@ def screen(room, glow, wall, left, right, low, high):
 
 def walkable_downstairs(counter):
     left, right, lintel = DOOR
-    BAR.room(INSIDE, FLOOR, CEILING, [0.4, 0.5, 1.15])
-    BAR.floor(*((*p, FLOOR) for p in INSIDE))
-    BAR.floor((left, -0.7, 0.02), (right, -0.7, 0.02), (right, 0.3, FLOOR), (left, 0.3, FLOOR))
+    VENUE.room(INSIDE, FLOOR, CEILING, [0.4, 0.5, 1.15])
+    VENUE.floor(*((*p, FLOOR) for p in INSIDE))
+    VENUE.floor((left, -0.7, 0.02), (right, -0.7, 0.02), (right, 0.3, FLOOR), (left, 0.3, FLOOR))
     middle = 0.15
-    BAR.partition((0, middle), (left, middle), FOOT, EAVES)
-    BAR.partition((right, middle), (OUTSIDE[1][0], middle), FOOT, EAVES)
-    BAR.partition((left, middle), (right, middle), lintel, EAVES)
+    VENUE.partition((0, middle), (left, middle), FOOT, EAVES)
+    VENUE.partition((right, middle), (OUTSIDE[1][0], middle), FOOT, EAVES)
+    VENUE.partition((left, middle), (right, middle), lintel, EAVES)
     for a, b in zip(OUTSIDE[1:], [*OUTSIDE[2:], OUTSIDE[0]]):
-        BAR.partition(a, b, FOOT, EAVES)
+        VENUE.partition(a, b, FOOT, EAVES)
     for a, b in ((INSIDE[1], INSIDE[2]), (INSIDE[2], INSIDE[3]), (INSIDE[3], INSIDE[0])):
-        BAR.partition(a, b, FOOT, EAVES)
-    BAR.obstacle(counter, FLOOR, 1.15)
-    BAR.partition((5.0, 6.75), (5.0, 9.3), FLOOR, 1.15)
-    BAR.partition((8.55, 4.4), (9.3, 4.4), FLOOR, 1.15)
-    BAR.obstacle(box_plan(5.4, 2.4, 1.5, 0.85), FLOOR, 0.95)
-    BAR.obstacle(box_plan(3.5, 0.55, 1.5, 0.6), FLOOR, 1.75)
-    BAR.obstacle(box_plan(8.75, 2.9, 0.4, 0.4), FLOOR, 1.05)
+        VENUE.partition(a, b, FOOT, EAVES)
+    VENUE.obstacle(counter, FLOOR, 1.15)
+    VENUE.partition((5.0, 6.75), (5.0, 9.3), FLOOR, 1.15)
+    VENUE.partition((8.55, 4.4), (9.3, 4.4), FLOOR, 1.15)
+    VENUE.obstacle(box_plan(5.4, 2.4, 1.5, 0.85), FLOOR, 0.95)
+    VENUE.obstacle(box_plan(3.5, 0.55, 1.5, 0.6), FLOOR, 1.75)
+    VENUE.obstacle(box_plan(8.75, 2.9, 0.4, 0.4), FLOOR, 1.05)
     start, end, width = STAIR
-    BAR.floor((*by_left_wall(start - 0.2, 0), FLOOR), (*by_left_wall(start - 0.2, width), FLOOR), (*by_left_wall(end, width), LOUNGE), (*by_left_wall(end, 0), LOUNGE))
-    BAR.partition(by_left_wall(start + 0.3, width), by_left_wall(end, width), FLOOR, LOUNGE + 1)
-    BAR.partition(by_left_wall(end, 0), by_left_wall(end, width), FLOOR, LOUNGE - 0.35)
+    VENUE.floor((*by_left_wall(start - 0.2, 0), FLOOR), (*by_left_wall(start - 0.2, width), FLOOR), (*by_left_wall(end, width), LOUNGE), (*by_left_wall(end, 0), LOUNGE))
+    VENUE.partition(by_left_wall(start + 0.3, width), by_left_wall(end, width), FLOOR, LOUNGE + 1)
+    VENUE.partition(by_left_wall(end, 0), by_left_wall(end, width), FLOOR, LOUNGE - 0.35)
     for u, v, towards in (
         (6.3, 7.35, (6.3, 5)), (7.4, 7.4, (7.2, 5)), (5.9, 5.55, (6.3, 7)), (6.75, 5.5, (6.3, 7)), (7.35, 5.6, (7.4, 7)),
         (4.9, 3.25, (4.9, 2)), (5.9, 3.25, (5.9, 2)), (5.4, 1.45, (5.4, 3)), (3.95, 1.35, (3.95, 0)), (8.35, 3.4, (8.8, 2.8)),
         (4.6, 5.0, (5.2, 5.4)), (5.2, 5.1, (4.6, 5.0)),
     ):
-        BAR.patron(u, v, FLOOR, towards)
+        VENUE.patron(u, v, FLOOR, towards)
     # Nobody goes home when it gets full: the street is part of the pub.
     for u, v, towards in ((3.0, -1.5, (4.0, -1.9)), (4.0, -1.9, (3.0, -1.5)), (3.7, -1.0, (3.4, -2)), (6.9, -1.7, (7.6, -2.1)), (7.5, -2.2, (6.9, -1.7))):
-        BAR.patron(u, v, round(-0.75 + 0.082 * u, 2), towards)
+        VENUE.patron(u, v, round(-0.75 + 0.082 * u, 2), towards)
 
 
 def walkable_upstairs():
-    BAR.room(INSIDE, LOUNGE, LOUNGE_CEILING, [0.5, 1.05, 0.5])
+    VENUE.room(INSIDE, LOUNGE, LOUNGE_CEILING, [0.5, 1.05, 0.5])
     for part in open_plan():
-        BAR.floor(*((*p, LOUNGE) for p in part))
+        VENUE.floor(*((*p, LOUNGE) for p in part))
     start, end, width = STAIR
-    BAR.partition(by_left_wall(start, 0), by_left_wall(start, width), LOUNGE - 0.2, LOUNGE + 1)
+    VENUE.partition(by_left_wall(start, 0), by_left_wall(start, width), LOUNGE - 0.2, LOUNGE + 1)
     for u, v, wide, deep in ((8.75, 5.9, 0.9, 2.0), (7.35, 7.9, 1.9, 0.9), (7.0, 4.4, 1.0, 0.9), (7.35, 6.1, 0.6, 0.9), (8.75, 2.2, 0.9, 1.9), (6.6, 1.0, 1.8, 0.9), (7.3, 2.3, 0.9, 0.6)):
-        BAR.obstacle(box_plan(u, v, wide, deep), LOUNGE - 0.1, LOUNGE + 0.6)
+        VENUE.obstacle(box_plan(u, v, wide, deep), LOUNGE - 0.1, LOUNGE + 0.6)
     for u, v, towards in ((5.9, 3.6, (5.2, 4.1)), (5.2, 4.2, (5.9, 3.6)), (5.3, 7.4, (5.9, 7.0))):
-        BAR.patron(u, v, LOUNGE, towards)
+        VENUE.patron(u, v, LOUNGE, towards)

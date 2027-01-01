@@ -1,13 +1,13 @@
 import { isPatrol } from '../driving/vehicle-catalog.ts'
 import type { Vehicle } from '../driving/vehicle.ts'
-import { BarMusic, type Loudness } from './bar-music.ts'
+import { VenueMusic, type Loudness } from './venue-music.ts'
 
 const ENGINE_IDLE = 46
 const ENGINE_RANGE = 120
 const GEARS = 4
 const RAIN_VOLUME = 0.09
 
-/** Engine, horn, rain, rewards and the music of the bars, all made on the spot instead of downloaded. */
+/** Engine, horn, rain, rewards and the music of the venues, all made on the spot instead of downloaded. */
 export class Soundscape {
   private readonly context = new AudioContext()
   private readonly master = this.context.createGain()
@@ -15,7 +15,7 @@ export class Soundscape {
   private readonly engineVolume = this.context.createGain()
   private readonly rainVolume = this.context.createGain()
 
-  private readonly barMusic = new BarMusic(this.context, this.master)
+  private readonly venueMusic = new VenueMusic(this.context, this.master)
 
   constructor(isOn: boolean) {
     this.master.gain.value = isOn ? 1 : 0
@@ -28,8 +28,8 @@ export class Soundscape {
     this.master.gain.setTargetAtTime(isOn ? 1 : 0, this.context.currentTime, 0.05)
   }
 
-  update(vehicle: Vehicle | undefined, wetness: number, bar: Loudness) {
-    this.barMusic.update(bar)
+  update(vehicle: Vehicle | undefined, wetness: number, venue: Loudness) {
+    this.venueMusic.update(venue)
     const now = this.context.currentTime
     const isElectric = vehicle?.kind === 'scooter'
     const revs = vehicle ? revsOf(vehicle) : 0

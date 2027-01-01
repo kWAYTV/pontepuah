@@ -1,7 +1,7 @@
 """The walls, floor and ceiling of a room with plain surfaces."""
 from math import hypot
 
-from bars.bar import cut, side
+from venues.venue import cut, side
 from shapes.outlines import edges
 from shapes.walls import along, panel
 

@@ -8,7 +8,7 @@ The folders say what the project is about: a city, its streets, its people, driv
 city-data/     builds the city from public data (runs on your computer)
 city-format/   the file format both sides agree on
 src/           the game (runs in the browser)
-modeling/      landmarks, bars, monuments, vehicles, furniture and people
+modeling/      landmarks, venues, monuments, vehicles, furniture and people
 inspection/    walks every street and reports what is wrong or in the way
 ```
 
@@ -53,9 +53,9 @@ A feature keeps its logic, its styles and its tests in its own folder.
 
 **The city is data, not a model.** Tiles are small JSON files, and each browser builds its own meshes. The whole city takes about 2 MB compressed. As a 3D model it would take hundreds.
 
-**Light painted on the rooms.** The bars have dozens of neon tubes and lamps. Blender works out their light once and stores it in the colors of the walls, so a phone draws a room as cheaply as a wall. The inside of a bar is its own file, downloaded when someone comes near.
+**Light painted on the rooms.** The venues have dozens of neon tubes and lamps. Blender works out their light once and stores it in the colors of the walls, so a phone draws a room as cheaply as a wall. The inside of a bar is its own file, downloaded when someone comes near.
 
-**Bars in other people's buildings.** A bar says which part of a building it takes, and that building loses its ground floor there and keeps the rest. A room below the street also takes the ground away above it.
+**Venues in other people's buildings.** A bar or shop says which part of a building it takes, and that building loses its ground floor there and keeps the rest. A room below the street also takes the ground away above it.
 
 **Floors as triangles.** Landmarks list the triangles people can stand on. They count as solid ground, except in landmarks with rooms, where a floor only holds those who climbed to it.
 

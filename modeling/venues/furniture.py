@@ -1,4 +1,4 @@
-"""What stands inside the bars."""
+"""What stands inside bars."""
 from math import cos, pi, sin
 from random import Random
 

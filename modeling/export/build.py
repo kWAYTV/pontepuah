@@ -10,7 +10,7 @@ sys.path.insert(0, str(MODELING))
 sys.dont_write_bytecode = True
 
 from export.catalog import GROUPS, model_id
-from export.game_data import write_bars, write_monuments, write_placements, write_vehicles
+from export.game_data import write_venues, write_monuments, write_placements, write_vehicles
 from export.mesh_object import COLOR_LAYER, mesh_object
 from export.mural_object import mural_object
 
@@ -20,14 +20,14 @@ OUTPUT = MODELING.parent / "public" / "models"
 def build(group, name):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     meshes = import_module(f"{group}.{name}").build()
-    if group == "bars":
+    if group == "venues":
         inside = [mesh_object("inside", meshes.pop("inside"), weathered=False)]
         if "painting" in meshes:
             inside.append(mural_object("painting", meshes.pop("painting")))
         _export(f"{model_id(name)}-inside", inside, normals=False)
         bpy.ops.wm.read_factory_settings(use_empty=True)
     mural = meshes.pop("mural", None)
-    objects = [mesh_object(mesh_name, model, weathered=group in ("landmarks", "bars")) for mesh_name, model in meshes.items()]
+    objects = [mesh_object(mesh_name, model, weathered=group in ("landmarks", "venues")) for mesh_name, model in meshes.items()]
     _export(model_id(name), [*objects, mural_object("mural", mural)] if mural else objects)
 
 
@@ -58,8 +58,8 @@ def main():
     write_vehicles()
     write_placements()
     write_monuments()
-    if not wanted or set(wanted) & set(GROUPS["bars"]):
-        write_bars()
+    if not wanted or set(wanted) & set(GROUPS["venues"]):
+        write_venues()
 
 
 main()

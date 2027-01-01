@@ -1,7 +1,7 @@
 """What stands and hangs in places where people dance. Everything faces -y."""
 from math import cos, pi, sin
 
-from bars.furniture import BLACK, STEEL
+from venues.furniture import BLACK, STEEL
 from shapes.palette import WHITE, srgb
 from shapes.solids import beam, box, lathe
 

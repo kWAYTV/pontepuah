@@ -25,7 +25,7 @@ import { joinLevels } from '../streets/join-levels.ts'
 import { readLand } from '../ground/land.ts'
 import { saveGroundPatches } from '../landmarks/ground-patches.ts'
 import { digUnderFloors } from '../landmarks/dig-under-floors.ts'
-import { openingsOf, readBars, terracesOf } from '../landmarks/bars.ts'
+import { openingsOf, readVenues, terracesOf } from '../landmarks/venues.ts'
 import { readLandmarks, settleLandmarks } from '../landmarks/landmarks.ts'
 import { OccupiedGround } from '../plants/occupied-ground.ts'
 import { NearbyStreets } from '../streets/nearby-streets.ts'
@@ -61,7 +61,7 @@ import { tileFiles } from './tile-files.ts'
 
 const OUTPUT = join(import.meta.dirname, '../../public/city')
 
-const [map, elevation, cadastre, heightAt, plantHeightAt, photoAt, facades, modelled, bars, businesses, doors, described, monuments, objects] = await Promise.all([
+const [map, elevation, cadastre, heightAt, plantHeightAt, photoAt, facades, modelled, venues, businesses, doors, described, monuments, objects] = await Promise.all([
   readOpenStreetMap(),
   readElevation(),
   readCadastre(),
@@ -70,14 +70,14 @@ const [map, elevation, cadastre, heightAt, plantHeightAt, photoAt, facades, mode
   readAerialPhoto(),
   readFacadeColors(),
   readLandmarks(),
-  readBars(),
+  readVenues(),
   readBusinesses(),
   readDoors(),
   readDescribedFacades(),
   readMonuments(),
   readStreetObjects(),
 ])
-const landmarks = [...modelled, ...bars]
+const landmarks = [...modelled, ...venues]
 const replaced = new Set(landmarks.flatMap(({ references }) => references))
 
 const sea = readSea(map)
@@ -94,7 +94,7 @@ const landmarkGround = registered.filter(({ reference }) => replaced.has(referen
 const outlines = [...standing, ...landmarkGround]
 const walls = new WallDistance(outlines)
 const mapped = laySidewalks(clearStreets(endAtBuildings(revealViaducts(readStreets(map), groundAt), outlines), outlines), walls, map)
-const buildings = openGroundFloors(openPassages(standing, mapped), openingsOf(bars))
+const buildings = openGroundFloors(openPassages(standing, mapped), openingsOf(venues))
 const shapeGround = prepareGround(groundAt, sea, land)
 const surveyed = joinLevels(profileStreets(mapped, groundAt))
 const spans = levelBridges(mapped, shapeGround(surveyed), landingHeights(surveyed))
@@ -115,7 +115,7 @@ const bridges = new Map(
     { deck, piers: street.isEmbankment ? [] : placePiers(street, deck, terrain, streetsBelow), railGaps: railGaps.of(street, deck) },
   ]),
 )
-const occupied = new OccupiedGround([...buildings, ...landmarkGround, ...terracesOf(bars)], streets)
+const occupied = new OccupiedGround([...buildings, ...landmarkGround, ...terracesOf(venues)], streets)
 const nearbyStreets = new NearbyStreets(streets)
 const isBuilt = (point: Point) => occupied.isBuilt(point)
 const isInside = (point: Point) => occupied.isInside(point)
@@ -124,8 +124,8 @@ const solidParts = landmarks.flatMap(({ collision }) => collision.map((ring) => 
 const mappedBarriers = readBarriers(map, nearbyStreets)
 const barriers = [...withoutModelled(mappedBarriers, solidParts), ...railShore(sea, nearbyStreets)]
 const shops = sendHome(await correctShops(readShops(map, businesses, described, buildings)), doors)
-/** Landmarks and bars have their own fronts in their models. */
-const needsFront = ({ name, home }: Shop) => !bars.some(({ shop }) => shop === name) && !(home && replaced.has(home))
+/** Landmarks and venues have their own fronts in their models. */
+const needsFront = ({ name, home }: Shop) => !venues.some(({ shop }) => shop === name) && !(home && replaced.has(home))
 const shopfronts = placeShopfronts(shops.filter(needsFront), buildings)
 const surveyedFurniture = [...readFurniture(objects, nearbyStreets, monuments, isInside), ...furnishShopfronts(shopfronts, land, nearbyStreets, isBuilt)]
 const isFree = (point: Point) => !nearbyStreets.isOnRoadway(point) && !isInside(point)

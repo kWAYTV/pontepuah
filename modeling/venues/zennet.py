@@ -6,11 +6,11 @@ towards the ría. How it is laid out is a guess.
 """
 from math import cos, pi, sin
 
-from bars.bar import Bar, box_plan
-from bars.club_furniture import bench_sofa, decks, glowing_cube, high_stool, loudspeaker, mirror_ball, spotlight
-from bars.furniture import BLACK, STEEL, bottles, round_table
-from bars.lamplight import Lights
-from bars.room import beside, flat_ceiling, flat_floor, plain_wall, plan_box, wall_frames
+from venues.venue import Venue, box_plan
+from venues.club_furniture import bench_sofa, decks, glowing_cube, high_stool, loudspeaker, mirror_ball, spotlight
+from venues.furniture import BLACK, STEEL, bottles, round_table
+from venues.lamplight import Lights
+from venues.room import beside, flat_ceiling, flat_floor, plain_wall, plan_box, wall_frames
 from shapes.lettering import lettering
 from shapes.limbs import pipe
 from shapes.model import Model
@@ -43,7 +43,7 @@ SKY_SOFA = srgb("9dbccc")
 OAK = srgb("8f7455")
 WARM, AMBER, BLUE, VIOLET, MAGENTA = (1.0, 0.84, 0.62), (1.0, 0.62, 0.2), (0.18, 0.35, 1.0), (0.55, 0.25, 1.0), (1.0, 0.2, 0.6)
 
-BAR = Bar("Sala Zennet", ["8984101NG2988S"], (-376.46, -511.06), (-368.6, -518.7), door=(DOOR[0] + DOOR[1]) / 2)
+VENUE = Venue("Sala Zennet", ["8984101NG2988S"], (-376.46, -511.06), (-368.6, -518.7), door=(DOOR[0] + DOOR[1]) / 2)
 RIGHT = beside(HALL[2], HALL[1])
 BACK = beside(HALL[3], HALL[2])
 LEFT = beside(HALL[0], HALL[3])
@@ -75,7 +75,7 @@ def name(wall, u, v, height, reach, gold):
 
 
 def build():
-    frame = BAR.frame()
+    frame = VENUE.frame()
     outside, room, glow = (Model(frame=frame.frame) for _ in range(3))
     club_house(outside)
     glass_front(outside)
@@ -363,53 +363,53 @@ def premium_bar(room, glow, lights, wall):
 
 def walkable():
     left, right, lintel = DOOR
-    BAR.clear([(-4, 24), (17, 24.3), (17, 28), (-4, 28)])
-    BAR.room(HALL, FLOOR, CEILING, [0.85, 0.75, 1.0])
-    BAR.room(GLAZED, FLOOR, EAVES, [0.9, 0.92, 1.0])
+    VENUE.clear([(-4, 24), (17, 24.3), (17, 28), (-4, 28)])
+    VENUE.room(HALL, FLOOR, CEILING, [0.85, 0.75, 1.0])
+    VENUE.room(GLAZED, FLOOR, EAVES, [0.9, 0.92, 1.0])
     for ring in (HALL, GLAZED):
-        BAR.floor(*((*p, FLOOR) for p in ring))
-    BAR.floor((left, -1.0, 0.0), (right, -1.0, 0.0), (right, 0.2, FLOOR), (left, 0.2, FLOOR))
+        VENUE.floor(*((*p, FLOOR) for p in ring))
+    VENUE.floor((left, -1.0, 0.0), (right, -1.0, 0.0), (right, 0.2, FLOOR), (left, 0.2, FLOOR))
     end = GLASS_START + BAY * BAYS
-    BAR.partition((0, 0), (left, 0), FOOT, TOP)
-    BAR.partition((right, 0), (end, 0), FOOT, EAVES)
-    BAR.partition((left, 0), (right, 0), lintel, EAVES)
-    BAR.partition((end, 0), (end, WING[1]), FOOT, RIDGE)
-    BAR.partition((0, 0), (0, WING[1]), FOOT, TOP)
-    BAR.partition((GLAZED[0][0], 0.0), GLAZED[3], FOOT, RIDGE)
+    VENUE.partition((0, 0), (left, 0), FOOT, TOP)
+    VENUE.partition((right, 0), (end, 0), FOOT, EAVES)
+    VENUE.partition((left, 0), (right, 0), lintel, EAVES)
+    VENUE.partition((end, 0), (end, WING[1]), FOOT, RIDGE)
+    VENUE.partition((0, 0), (0, WING[1]), FOOT, TOP)
+    VENUE.partition((GLAZED[0][0], 0.0), GLAZED[3], FOOT, RIDGE)
     for a, b in zip(CLUB[1:], [*CLUB[2:], CLUB[0]]):
-        BAR.partition(a, b, FOOT, TOP)
-    BAR.partition(CLUB[0], (0, WING[1]), FOOT, TOP)
-    BAR.partition((WING[0], WING[1]), CLUB[1], FOOT, TOP)
-    BAR.partition(HALL[0], GLAZED[3], FLOOR, CEILING)
-    BAR.partition(GLAZED[2], HALL[1], FLOOR, CEILING)
-    BAR.partition(GLAZED[3], GLAZED[2], CEILING, RIDGE)
+        VENUE.partition(a, b, FOOT, TOP)
+    VENUE.partition(CLUB[0], (0, WING[1]), FOOT, TOP)
+    VENUE.partition((WING[0], WING[1]), CLUB[1], FOOT, TOP)
+    VENUE.partition(HALL[0], GLAZED[3], FLOOR, CEILING)
+    VENUE.partition(GLAZED[2], HALL[1], FLOOR, CEILING)
+    VENUE.partition(GLAZED[3], GLAZED[2], CEILING, RIDGE)
     for a, b in zip(HALL[1:], [*HALL[2:], HALL[0]]):
-        BAR.partition(a, b, FLOOR, CEILING)
-    BAR.obstacle(plan_box(RIGHT, *MAIN_BAR), FLOOR, 1.17)
+        VENUE.partition(a, b, FLOOR, CEILING)
+    VENUE.obstacle(plan_box(RIGHT, *MAIN_BAR), FLOOR, 1.17)
     for s in MAIN_BAR[:2]:
-        BAR.partition(RIGHT(s, 0), RIGHT(s, MAIN_BAR[2]), FLOOR, 1.17)
-    BAR.obstacle(plan_box(BACK, *PREMIUM), FLOOR, 1.15)
-    BAR.partition(BACK(PREMIUM[1], 0), BACK(PREMIUM[1], PREMIUM[2]), FLOOR, 1.15)
+        VENUE.partition(RIGHT(s, 0), RIGHT(s, MAIN_BAR[2]), FLOOR, 1.17)
+    VENUE.obstacle(plan_box(BACK, *PREMIUM), FLOOR, 1.15)
+    VENUE.partition(BACK(PREMIUM[1], 0), BACK(PREMIUM[1], PREMIUM[2]), FLOOR, 1.15)
     start, finish, depth, height = STAGE
-    BAR.floor(*((*p, FLOOR + height) for p in (BACK(start, 0), BACK(start, depth), BACK(finish, depth), BACK(finish, 0))))
+    VENUE.floor(*((*p, FLOOR + height) for p in (BACK(start, 0), BACK(start, depth), BACK(finish, depth), BACK(finish, 0))))
     middle = (start + finish) / 2
-    BAR.obstacle(plan_box(BACK, middle - 0.95, middle + 0.95, 1.15, 1.85), FLOOR, FLOOR + height + 0.98)
+    VENUE.obstacle(plan_box(BACK, middle - 0.95, middle + 0.95, 1.15, 1.85), FLOOR, FLOOR + height + 0.98)
     for s in (start + 0.4, finish - 0.4):
-        BAR.obstacle(plan_box(BACK, s - 0.28, s + 0.28, depth - 0.65, depth - 0.15), FLOOR, 2.0)
+        VENUE.obstacle(plan_box(BACK, s - 0.28, s + 0.28, depth - 0.65, depth - 0.15), FLOOR, 2.0)
     for i in range(3):
         s = 0.5 + i * 2.35
-        BAR.partition(LEFT(s, 0.8), LEFT(s + 2.1, 0.8), FLOOR, 0.95)
-        BAR.partition(LEFT(s + 2.2, 0), LEFT(s + 2.2, 1.72), FLOOR, 1.95)
+        VENUE.partition(LEFT(s, 0.8), LEFT(s + 2.1, 0.8), FLOOR, 0.95)
+        VENUE.partition(LEFT(s + 2.2, 0), LEFT(s + 2.2, 1.72), FLOOR, 1.95)
     for u, v in TABLES:
-        BAR.obstacle(box_plan(u, v, 0.55, 0.55), FLOOR, 1.05)
-    BAR.patron(*RIGHT(4.2, 1.1), FLOOR, RIGHT(4.2, 3))
-    BAR.patron(*RIGHT(7.4, 1.1), FLOOR, RIGHT(7.4, 3))
-    BAR.patron(*BACK(2.0, 0.95), FLOOR, BACK(2.0, 3))
-    BAR.patron(*BACK(middle, 0.75), FLOOR + height, BACK(middle, 3))
+        VENUE.obstacle(box_plan(u, v, 0.55, 0.55), FLOOR, 1.05)
+    VENUE.patron(*RIGHT(4.2, 1.1), FLOOR, RIGHT(4.2, 3))
+    VENUE.patron(*RIGHT(7.4, 1.1), FLOOR, RIGHT(7.4, 3))
+    VENUE.patron(*BACK(2.0, 0.95), FLOOR, BACK(2.0, 3))
+    VENUE.patron(*BACK(middle, 0.75), FLOOR + height, BACK(middle, 3))
     for s in (2.9, 5.0, 6.1, 8.8):
-        BAR.patron(*RIGHT(s, 3.0), FLOOR, RIGHT(s, 1))
+        VENUE.patron(*RIGHT(s, 3.0), FLOOR, RIGHT(s, 1))
     dancers = ((7.0, 8.4, (7.9, 9.0)), (8.0, 9.1, (7.0, 8.4)), (9.4, 8.2, (8.0, 9.1)), (10.2, 9.6, (9.5, 10.6)), (9.3, 10.7, (10.2, 9.6)), (11.3, 10.9, (10.2, 9.6)), (7.2, 10.6, (8.2, 11.4)), (8.3, 11.5, (7.2, 10.6)), (11.9, 8.6, (10.8, 8.4)))
     for u, v, towards in (*dancers, (5.1, 2.5, (4.6, 1.7)), (8.5, 2.8, (9.1, 1.9)), (2.6, 7.3, (3.4, 7.9)), (3.4, 8.1, (2.6, 7.3))):
-        BAR.patron(u, v, FLOOR, towards)
+        VENUE.patron(u, v, FLOOR, towards)
     for u, v, towards in ((3.6, -1.4, (4.4, -1.9)), (4.4, -2.0, (3.6, -1.4)), (1.0, -1.6, (1.6, -2.4)), (1.5, -2.5, (1.0, -1.6))):
-        BAR.patron(u, v, 0.0, towards)
+        VENUE.patron(u, v, 0.0, towards)

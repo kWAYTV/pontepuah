@@ -4,7 +4,7 @@ from dataclasses import asdict
 from importlib import import_module
 from pathlib import Path
 
-from export.catalog import BARS, LANDMARKS, MONUMENTS, VEHICLES, model_id
+from export.catalog import VENUES, LANDMARKS, MONUMENTS, VEHICLES, model_id
 
 CATALOG = Path(__file__).resolve().parents[1] / "catalog"
 MODELS = CATALOG.parents[1] / "public" / "models"
@@ -15,13 +15,13 @@ def write_placements():
     _write("placements.json", placements)
 
 
-def write_bars():
-    """Building a bar also works out where people can walk in it, so all of them are built first."""
-    modules = {name: import_module(f"bars.{name}") for name in BARS}
+def write_venues():
+    """Building a venue also works out where people can walk in it, so all of them are built first."""
+    modules = {name: import_module(f"venues.{name}") for name in VENUES}
     for module in modules.values():
-        if not module.BAR.floors:
+        if not module.VENUE.floors:
             module.build()
-    _write("bars.json", [module.BAR.placement(model_id(name)) for name, module in modules.items()])
+    _write("venues.json", [module.VENUE.placement(model_id(name)) for name, module in modules.items()])
 
 
 def write_vehicles():

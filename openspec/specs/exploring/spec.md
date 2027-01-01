@@ -30,8 +30,8 @@ People SHALL be able to walk on the terraces, stairs and courts of the landmarks
 - **WHEN** the player walks up the steps from A Ferrería
 - **THEN** they stand on the terrace of the church
 
-### Requirement: Bars with an inside
-El Búho Azul, PTV, The Groove House, Ánimas, Discoteca Tropicana, Sala Zennet, La Cueva and Cherry Club SHALL have their doors open, with their real rooms, light and people inside. Music SHALL be heard inside, and muffled from the street.
+### Requirement: Bars and shops with an inside
+El Búho Azul, PTV, The Groove House, Ánimas, Discoteca Tropicana, Sala Zennet, La Cueva, Cherry Club, Pool House and Culebra Studio SHALL have their doors open, with their real rooms, light and people inside. Music SHALL be heard inside, and muffled from the street.
 
 #### Scenario: Going into PTV
 - **WHEN** the player walks through its door and up the stairs
@@ -52,6 +52,14 @@ El Búho Azul, PTV, The Groove House, Ánimas, Discoteca Tropicana, Sala Zennet,
 #### Scenario: Reaching Ánimas without steps
 - **WHEN** the player comes down the pavement of Rúa do Barón
 - **THEN** a ramp leads to its terrace
+
+#### Scenario: Walking into El Búho Azul
+- **WHEN** the player goes through the door
+- **THEN** the table football is in front of them, two slot machines are to the right, and a stone wall with a doorway divides the bar in two
+
+#### Scenario: Shopping at Culebra Studio
+- **WHEN** the player walks past the snake painted on Rúa San Antoniño 4
+- **THEN** the shop is open, with its clothes, its printing press and people inside
 
 #### Scenario: Finding Cherry Club
 - **WHEN** the player walks along Rúa Don Gonzalo
@@ -127,7 +135,7 @@ The menu SHALL open over the city, and the game SHALL wait while it is open.
 The cursor SHALL always be visible and free, so every button on screen can be pressed at any time. Dragging the city looks around.
 
 #### Scenario: Before starting
-- **WHEN** the start screen is up and the player clicks the city or presses keys
+- **WHEN** the start screen is up and the player clicks or presses keys
 - **THEN** nothing in the city reacts, and the start button still works
 
 ### Requirement: Returning to the same place

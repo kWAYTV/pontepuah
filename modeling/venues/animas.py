@@ -6,13 +6,13 @@ and the board of guitar picks follow the bar's own photos. How the room is laid 
 """
 from math import cos, pi, sin
 
-from bars.bar import Bar, box_plan
-from bars.club_furniture import high_stool, loudspeaker, photos
-from bars.furniture import BLACK, DARK_WOOD, STEEL, bentwood_chair, bottles, round_table
-from bars.lamplight import Lights
-from bars.room import beside, flat_ceiling, plain_wall, plan_box, tiled_floor, wall_frames
-from bars.stone_wall import stone_wall
-from bars.strokes import flat_letters, written
+from venues.venue import Venue, box_plan
+from venues.club_furniture import high_stool, loudspeaker, photos
+from venues.furniture import BLACK, DARK_WOOD, STEEL, bentwood_chair, bottles, round_table
+from venues.lamplight import Lights
+from venues.room import beside, flat_ceiling, plain_wall, plan_box, tiled_floor, wall_frames
+from venues.stone_wall import stone_wall
+from venues.strokes import flat_letters, written
 from shapes.facades import window
 from shapes.limbs import pipe
 from shapes.model import Model
@@ -42,12 +42,12 @@ CREAM, YELLOW = srgb("ecdcb0"), srgb("d9a84e")
 OXBLOOD = srgb("5a231c")
 WARM, AMBER, RED = (1.0, 0.68, 0.36), (1.0, 0.5, 0.16), (1.0, 0.14, 0.06)
 
-BAR = Bar("Ánimas", [], (-98.97, -410.1), (-97.82, -399.21), door=0.5)
+VENUE = Venue("Ánimas", [], (-98.97, -410.1), (-97.82, -399.21), door=0.5)
 BACK = beside(INSIDE[3], INSIDE[2])
 
 
 def build():
-    frame = BAR.frame()
+    frame = VENUE.frame()
     outside, room, glow = (Model(frame=frame.frame) for _ in range(3))
     front(outside)
     paving(outside)
@@ -327,31 +327,31 @@ def counter(room, glow, lights, wall):
 
 def walkable():
     left, right, lintel = DOOR
-    BAR.opening([(-0.1, -0.3), (WIDTH + 0.1, -0.3), (WIDTH + 0.1, 0.25), (-0.1, 0.25)])
-    BAR.room(INSIDE, FLOOR, CEILING, [1.0, 0.72, 0.5])
-    BAR.floor(*((*p, FLOOR) for p in INSIDE))
-    BAR.dig([(0, KERB), (WIDTH, KERB), (12.0, 6.9), (0.3, 6.7)])
-    BAR.floor((left, -0.35, 0.02), (right, -0.35, 0.02), (right, 0.5, FLOOR), (left, 0.5, FLOOR))
-    BAR.floor((0, KERB, 0), (RAMP, KERB, 0), (RAMP, 0.1, 0), (0, 0.1, 0))
-    BAR.floor((RAMP, KERB, 0), (WIDTH + 0.2, KERB, street(WIDTH)), (WIDTH + 0.2, 0.1, street(WIDTH)), (RAMP, 0.1, 0))
+    VENUE.opening([(-0.1, -0.3), (WIDTH + 0.1, -0.3), (WIDTH + 0.1, 0.25), (-0.1, 0.25)])
+    VENUE.room(INSIDE, FLOOR, CEILING, [1.0, 0.72, 0.5])
+    VENUE.floor(*((*p, FLOOR) for p in INSIDE))
+    VENUE.dig([(0, KERB), (WIDTH, KERB), (12.0, 6.9), (0.3, 6.7)])
+    VENUE.floor((left, -0.35, 0.02), (right, -0.35, 0.02), (right, 0.5, FLOOR), (left, 0.5, FLOOR))
+    VENUE.floor((0, KERB, 0), (RAMP, KERB, 0), (RAMP, 0.1, 0), (0, 0.1, 0))
+    VENUE.floor((RAMP, KERB, 0), (WIDTH + 0.2, KERB, street(WIDTH)), (WIDTH + 0.2, 0.1, street(WIDTH)), (RAMP, 0.1, 0))
     middle = 0.25
-    BAR.partition((0, middle), (left, middle), FOOT, TOP)
-    BAR.partition((right, middle), (WIDTH, middle), FOOT, TOP)
-    BAR.partition((left, middle), (right, middle), lintel, TOP)
+    VENUE.partition((0, middle), (left, middle), FOOT, TOP)
+    VENUE.partition((right, middle), (WIDTH, middle), FOOT, TOP)
+    VENUE.partition((left, middle), (right, middle), lintel, TOP)
     for a, b in ((INSIDE[1], INSIDE[2]), (INSIDE[2], INSIDE[3]), (INSIDE[3], INSIDE[0])):
-        BAR.partition(a, b, FOOT, CEILING)
-    BAR.obstacle(plan_box(BACK, *COUNTER), FLOOR, 1.14)
-    BAR.partition(BACK(COUNTER[1], 0), BACK(COUNTER[1], COUNTER[2]), FLOOR, 1.14)
+        VENUE.partition(a, b, FOOT, CEILING)
+    VENUE.obstacle(plan_box(BACK, *COUNTER), FLOOR, 1.14)
+    VENUE.partition(BACK(COUNTER[1], 0), BACK(COUNTER[1], COUNTER[2]), FLOOR, 1.14)
     for u, v in SEATS:
-        BAR.obstacle(box_plan(u, v, 0.6, 0.6), FLOOR, 0.74)
+        VENUE.obstacle(box_plan(u, v, 0.6, 0.6), FLOOR, 0.74)
     for u, v in TABLES:
-        BAR.obstacle(box_plan(u, v, 1.5, 0.7), -0.3, 0.75)
-    BAR.patron(*BACK(1.6, 1.3), FLOOR, BACK(1.8, 4))
+        VENUE.obstacle(box_plan(u, v, 1.5, 0.7), -0.3, 0.75)
+    VENUE.patron(*BACK(1.6, 1.3), FLOOR, BACK(1.8, 4))
     for s in (0.7, 1.5, 2.4, 3.3):
-        BAR.patron(*BACK(s, COUNTER[3] + 0.5), FLOOR, BACK(s + 0.1, 2))
+        VENUE.patron(*BACK(s, COUNTER[3] + 0.5), FLOOR, BACK(s + 0.1, 2))
     for u, v, towards in ((6.0, 2.4, (7, 1.6)), (8.3, 2.6, (7.3, 4.6)), (8.6, 3.2, (8.3, 2.6)), (6.2, 4.4, (7.3, 4.6)), (8.7, 5.3, (10.1, 4.5)), (5.6, 1.5, (6.0, 2.4)), (2.5, 1.9, (1.3, 1.5))):
-        BAR.patron(u, v, FLOOR, towards)
+        VENUE.patron(u, v, FLOOR, towards)
     for u, v, towards in ((5.6, -0.9, (6.8, -0.6)), (2.45, -0.5, (1.2, -0.6))):
-        BAR.patron(u, v, 0.0, towards)
+        VENUE.patron(u, v, 0.0, towards)
     for u, v, towards in ((3.2, -3.0, (4.0, -3.2)), (4.0, -3.2, (3.2, -3.0)), (7.0, -2.9, (7.2, -1.6))):
-        BAR.patron(u, v, street(u), towards)
+        VENUE.patron(u, v, street(u), towards)

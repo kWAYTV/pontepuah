@@ -49,9 +49,9 @@ Every building SHALL stand on its Cadastre outline, with the height IGN measured
 - **WHEN** the survey finds nothing on a building's outline
 - **THEN** its height is estimated from its number of floors
 
-#### Scenario: A bar is on the ground floor of a building
-- **WHEN** a bar with an inside takes part of a building
-- **THEN** the building keeps its other floors, and no other shop opens in the bar's front
+#### Scenario: A bar or shop with an inside is on the ground floor of a building
+- **WHEN** a bar or shop with an inside takes part of a building
+- **THEN** the building keeps its other floors, and no other shop opens in its front
 
 #### Scenario: A building has no usable photo
 - **WHEN** the Cadastre has no facade photo of a building
@@ -98,8 +98,8 @@ Shops, bars, banks and hotels from OpenStreetMap and Overture Maps SHALL have a 
 - **WHEN** it is daytime
 - **THEN** the shutter of the club is down
 
-#### Scenario: A bar with an inside
-- **WHEN** a bar is modelled with its rooms
+#### Scenario: A bar or shop with an inside
+- **WHEN** a bar or shop is modelled with its rooms
 - **THEN** it has only the front of its model
 
 ### Requirement: Ground floors without a known shop

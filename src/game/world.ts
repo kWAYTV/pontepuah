@@ -11,7 +11,7 @@ import { Footing } from '../ground/footing.ts'
 import { Horizon } from '../ground/horizon.ts'
 import { Terrain } from '../ground/terrain.ts'
 import { Water } from '../ground/water.ts'
-import { barLoudness } from '../landmarks/bar-loudness.ts'
+import { venueLoudness } from '../landmarks/venue-loudness.ts'
 import { LandmarkFloors } from '../landmarks/landmark-floors.ts'
 import { Cellars } from '../landmarks/cellars.ts'
 import { LandmarkInsides } from '../landmarks/landmark-insides.ts'
@@ -36,7 +36,7 @@ import { Traffic } from '../traffic/traffic.ts'
 import { Forest } from '../trees/forest.ts'
 import type { Controls } from '../controls/controls.ts'
 import type { HorizonFile, LandmarkRecord } from '../../city-format/city.ts'
-import type { Loudness } from '../sound/bar-music.ts'
+import type { Loudness } from '../sound/venue-music.ts'
 import type { Quality } from './quality.ts'
 
 export interface CityData {
@@ -185,8 +185,8 @@ export class World {
     if (this.rooms.at(x, y, z)) this.rain.visible = false
   }
 
-  get barLoudness(): Loudness {
-    return barLoudness(this.open, this.rooms, this.player)
+  get venueLoudness(): Loudness {
+    return venueLoudness(this.open, this.rooms, this.player)
   }
 
   /** Puts the player on the closest street. */

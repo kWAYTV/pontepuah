@@ -6,13 +6,13 @@ back each thing stands is a guess.
 """
 from math import cos, pi, sin
 
-from bars.bar import Bar, box_plan
-from bars.cafe_furniture import coffee_machine, dart_machine, pallet_sofa, paper_lantern, plastic_chair, square_table, television, white_terrier
-from bars.club_furniture import high_stool
-from bars.furniture import BLACK, bottles, slot_machine
-from bars.lamplight import Lights
-from bars.room import beside, flat_ceiling, flat_floor, plain_wall, plan_box, wall_frames
-from bars.stone_wall import stone_wall
+from venues.venue import Venue, box_plan
+from venues.cafe_furniture import coffee_machine, dart_machine, pallet_sofa, paper_lantern, plastic_chair, square_table, television, white_terrier
+from venues.club_furniture import high_stool
+from venues.furniture import BLACK, bottles, slot_machine
+from venues.lamplight import Lights
+from venues.room import beside, flat_ceiling, flat_floor, plain_wall, plan_box, wall_frames
+from venues.stone_wall import stone_wall
 from shapes.limbs import pipe
 from shapes.lettering import lettering
 from shapes.model import Model
@@ -41,7 +41,7 @@ RED = srgb("d9452a")
 STONES = srgb("b9a88c")
 DAY, WARM, BLUE = (0.95, 0.97, 1.0), (1.0, 0.8, 0.5), (0.2, 0.4, 1.0)
 
-BAR = Bar("La Cueva", [], (281.13, 337.4), (279.3, 345.64), door=3.1)
+VENUE = Venue("La Cueva", [], (281.13, 337.4), (279.3, 345.64), door=3.1)
 LEFT = beside(INSIDE[0], INSIDE[3])
 RIGHT = beside(INSIDE[2], INSIDE[1])
 BACK = beside(INSIDE[3], INSIDE[2])
@@ -49,7 +49,7 @@ LEFT_LENGTH, RIGHT_LENGTH, BACK_LENGTH = 14.48, 14.49, 5.9
 
 
 def build():
-    frame = BAR.frame()
+    frame = VENUE.frame()
     outside, room, glow = (Model(frame=frame.frame) for _ in range(3))
     front(outside)
     terrace(outside)
@@ -325,36 +325,36 @@ LOFT_RING = [LEFT(LOFT, 0.0), RIGHT(RIGHT_LENGTH - LOFT - 0.05, 0.0), INSIDE[2],
 def walkable():
     start, end = OPEN
     left, right, lintel = PORTAL
-    BAR.opening([(-0.1, -0.3), (WIDTH + 0.1, -0.3), (WIDTH + 0.1, 0.25), (-0.1, 0.25)])
-    BAR.opening([(2.4, 13.4), (9.6, 13.4), (9.6, 14.6), (2.4, 14.6)])
+    VENUE.opening([(-0.1, -0.3), (WIDTH + 0.1, -0.3), (WIDTH + 0.1, 0.25), (-0.1, 0.25)])
+    VENUE.opening([(2.4, 13.4), (9.6, 13.4), (9.6, 14.6), (2.4, 14.6)])
     whole = [(0.4, 0.0), (6.3, 0.0), (9.0, 16.0), (3.1, 16.0)]
-    BAR.room(whole, FLOOR, CEILING, [1.0, 0.94, 0.85])
-    BAR.floor((start, -0.1, FLOOR), (end, -0.1, FLOOR), (6.35, GLASS_LINE, FLOOR), (0.5, GLASS_LINE, FLOOR))
-    BAR.floor(*((*p, FLOOR) for p in INSIDE))
+    VENUE.room(whole, FLOOR, CEILING, [1.0, 0.94, 0.85])
+    VENUE.floor((start, -0.1, FLOOR), (end, -0.1, FLOOR), (6.35, GLASS_LINE, FLOOR), (0.5, GLASS_LINE, FLOOR))
+    VENUE.floor(*((*p, FLOOR) for p in INSIDE))
     first, last, wide = STAIRS
-    BAR.floor((*LEFT(first, 0), FLOOR), (*LEFT(first, wide), FLOOR), (*LEFT(last, wide), MEZZANINE), (*LEFT(last, 0), MEZZANINE))
-    BAR.floor(*((*p, MEZZANINE) for p in LOFT_RING))
-    BAR.partition((0, 0.1), (start, 0.1), FOOT, TOP)
-    BAR.partition((end, 0.1), (WIDTH, 0.1), FOOT, TOP)
-    BAR.partition((start, 0), (0.5, GLASS_LINE), FOOT, TOP)
-    BAR.partition((end, 0), (6.35, GLASS_LINE), FOOT, TOP)
-    BAR.partition((0.5, GLASS_LINE), (ENTRY[0], GLASS_LINE), FOOT, LINTEL)
-    BAR.partition((ENTRY[1], GLASS_LINE), (6.35, GLASS_LINE), FOOT, LINTEL)
+    VENUE.floor((*LEFT(first, 0), FLOOR), (*LEFT(first, wide), FLOOR), (*LEFT(last, wide), MEZZANINE), (*LEFT(last, 0), MEZZANINE))
+    VENUE.floor(*((*p, MEZZANINE) for p in LOFT_RING))
+    VENUE.partition((0, 0.1), (start, 0.1), FOOT, TOP)
+    VENUE.partition((end, 0.1), (WIDTH, 0.1), FOOT, TOP)
+    VENUE.partition((start, 0), (0.5, GLASS_LINE), FOOT, TOP)
+    VENUE.partition((end, 0), (6.35, GLASS_LINE), FOOT, TOP)
+    VENUE.partition((0.5, GLASS_LINE), (ENTRY[0], GLASS_LINE), FOOT, LINTEL)
+    VENUE.partition((ENTRY[1], GLASS_LINE), (6.35, GLASS_LINE), FOOT, LINTEL)
     for a, b in ((INSIDE[1], INSIDE[2]), (INSIDE[2], INSIDE[3]), (INSIDE[3], INSIDE[0])):
-        BAR.partition(a, b, FOOT, CEILING)
-    BAR.partition(LEFT(first, wide), LEFT(last, wide), FLOOR, MEZZANINE + 1)
-    BAR.partition(LEFT(LOFT, wide), LOFT_RING[1], FLOOR, MEZZANINE + 1)
-    BAR.obstacle(plan_box(RIGHT, COUNTER[0], COUNTER[1] + 0.55, COUNTER[2], COUNTER[3]), FLOOR, 1.12)
-    BAR.partition(RIGHT(COUNTER[0], 0), RIGHT(COUNTER[0], COUNTER[2]), FLOOR, 1.12)
-    BAR.obstacle(plan_box(RIGHT, 3.2, 4.9, 0, 0.55), FLOOR, 2)
+        VENUE.partition(a, b, FOOT, CEILING)
+    VENUE.partition(LEFT(first, wide), LEFT(last, wide), FLOOR, MEZZANINE + 1)
+    VENUE.partition(LEFT(LOFT, wide), LOFT_RING[1], FLOOR, MEZZANINE + 1)
+    VENUE.obstacle(plan_box(RIGHT, COUNTER[0], COUNTER[1] + 0.55, COUNTER[2], COUNTER[3]), FLOOR, 1.12)
+    VENUE.partition(RIGHT(COUNTER[0], 0), RIGHT(COUNTER[0], COUNTER[2]), FLOOR, 1.12)
+    VENUE.obstacle(plan_box(RIGHT, 3.2, 4.9, 0, 0.55), FLOOR, 2)
     for u, v in SEATS:
-        BAR.obstacle(box_plan(u, v, 0.66, 0.66), FLOOR, 0.75)
+        VENUE.obstacle(box_plan(u, v, 0.66, 0.66), FLOOR, 0.75)
     for u, v in TABLES:
-        BAR.obstacle(box_plan(u, v, 0.66, 0.66), -0.2, 0.75)
-    BAR.patron(*RIGHT(7.6, 0.72), FLOOR, RIGHT(7.6, 3))
+        VENUE.obstacle(box_plan(u, v, 0.66, 0.66), -0.2, 0.75)
+    VENUE.patron(*RIGHT(7.6, 0.72), FLOOR, RIGHT(7.6, 3))
     for s in (6.1, 8.2, 9.2):
-        BAR.patron(*RIGHT(s, 2.1), FLOOR, RIGHT(s, 1))
+        VENUE.patron(*RIGHT(s, 2.1), FLOOR, RIGHT(s, 1))
     for u, v, towards in ((3.0, 5.8, (3.7, 6.3)), (3.7, 6.3, (3.0, 5.8)), (5.4, 11.9, (6.8, 12.3)), (3.9, 3.0, (4.9, 2.8))):
-        BAR.patron(u, v, FLOOR, towards)
+        VENUE.patron(u, v, FLOOR, towards)
     for u, v, towards in ((3.0, -1.7, (3.3, -0.6)), (3.9, -1.9, (3.0, -1.7)), (0.3, -1.7, (1.1, -0.8))):
-        BAR.patron(u, v, 0.0, towards)
+        VENUE.patron(u, v, 0.0, towards)

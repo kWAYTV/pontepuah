@@ -6,7 +6,7 @@ const at = (x: number, z: number) => ({ x, z })
 const house = { rings: [[at(0, 0), at(10, 0), at(10, 8), at(0, 8)]] } as Building
 const opening = (...corners: [x: number, z: number][]) => ({ ring: corners.map(([x, z]) => at(x, z)) })
 
-test('a bar opens only the part of the front it has', () => {
+test('a venue opens only the part of the front it has', () => {
   const [opened] = openGroundFloors([house], [opening([2, -1], [5, -1], [5, 6], [2, 6])])
   expect(opened.rings[0]).toEqual([at(0, 0), at(2, 0), at(5, 0), at(10, 0), at(10, 8), at(0, 8)])
   expect(opened.passages).toEqual([1])

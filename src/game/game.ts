@@ -92,8 +92,8 @@ export class Game {
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
       return
     }
-    const { daylight, barLoudness } = this.parts.world
-    this.sound?.update(undefined, daylight.wetness.value, barLoudness)
+    const { daylight, venueLoudness } = this.parts.world
+    this.sound?.update(undefined, daylight.wetness.value, venueLoudness)
   }
 
   private frame(now: number) {
@@ -138,7 +138,7 @@ export class Game {
     minimap.update(seconds, player, world.camera.yaw, guide, activities.board)
     hud.update(seconds, player, activities.board, progress.euros, controls.lookX !== 0)
     this.touch.update(player.vehicle !== undefined, player.canEnterVehicle)
-    sound?.update(player.vehicle, world.daylight.wetness.value, world.barLoudness)
+    sound?.update(player.vehicle, world.daylight.wetness.value, world.venueLoudness)
 
     this.sinceSave += seconds
     if (this.sinceSave < SECONDS_BETWEEN_SAVES) return

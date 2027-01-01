@@ -5,6 +5,21 @@ Run smoothly on ordinary phones, and cost nothing per visitor.
 
 ## Requirements
 
+### Requirement: Start screen
+A start screen SHALL cover the city until the player goes in, show how much is loaded, and keep everything in its place when loading ends.
+
+#### Scenario: Opening the game
+- **WHEN** the surroundings of the player are loading
+- **THEN** Ravachol crosses the bridge as they load, and no half-built city is visible
+
+#### Scenario: Ready to play
+- **WHEN** the surroundings are loaded
+- **THEN** he has crossed the bridge, and the start button takes the place of the loading text
+
+#### Scenario: Loading fails
+- **WHEN** the city can't be loaded
+- **THEN** the screen says so and offers to load it again
+
 ### Requirement: Loading as you go
 Only the surroundings of the player SHALL be downloaded.
 

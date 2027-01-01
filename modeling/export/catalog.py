@@ -59,8 +59,8 @@ MONUMENTS = [
     "muller_galinas", "fonte_peirao", "manuel_barreiro", "labirinto", "casina", "saavedra", "piramide", "xustos",
     "estela", "pontevedra_line", "folie",
 ]
-BARS = ["ptv", "buho_azul", "groove_house", "animas", "tropicana", "zennet", "la_cueva", "cherry_club"]
-GROUPS = {"vehicles": VEHICLES, "props": PROPS, "monuments": MONUMENTS, "landmarks": LANDMARKS, "bars": BARS}
+VENUES = ["ptv", "buho_azul", "groove_house", "animas", "tropicana", "zennet", "la_cueva", "cherry_club", "pool_house", "culebra_studio"]
+GROUPS = {"vehicles": VEHICLES, "props": PROPS, "monuments": MONUMENTS, "landmarks": LANDMARKS, "venues": VENUES}
 
 
 def model_id(module_name):

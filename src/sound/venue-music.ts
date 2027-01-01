@@ -5,7 +5,7 @@ const LOOKAHEAD = 0.35
 const BASS = [55, 0, 55, 82.4, 0, 55, 0, 65.4, 55, 0, 55, 98, 0, 82.4, 0, 73.4]
 const CHORDS = [[220, 261.6, 329.6], [174.6, 220, 261.6], [261.6, 329.6, 392], [196, 246.9, 293.7]]
 
-/** How a bar sounds from where the player is. */
+/** How a venue sounds from where the player is. */
 export interface Loudness {
   /** From 0 to 1. */
   volume: number
@@ -14,7 +14,7 @@ export interface Loudness {
 }
 
 /** House music made on the spot, so that no song has to be downloaded or paid for. */
-export class BarMusic {
+export class VenueMusic {
   private readonly context: AudioContext
   private readonly walls: BiquadFilterNode
   private readonly volume: GainNode

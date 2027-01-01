@@ -6,12 +6,12 @@ Nobody has published how it looks since it is Cherry Club, so the name, the red 
 """
 from math import cos, pi, sin
 
-from bars.bar import Bar
-from bars.club_furniture import decks, high_stool, loudspeaker, mirror_ball, spotlight
-from bars.furniture import BLACK, STEEL, bottles
-from bars.lamplight import Lights
-from bars.mural import Mural
-from bars.room import beside, flat_ceiling, flat_floor, plain_wall, plan_box, wall_frames
+from venues.venue import Venue
+from venues.club_furniture import decks, high_stool, loudspeaker, mirror_ball, spotlight
+from venues.furniture import BLACK, STEEL, bottles
+from venues.lamplight import Lights
+from venues.mural import Mural
+from venues.room import beside, flat_ceiling, flat_floor, plain_wall, plan_box, wall_frames
 from shapes.limbs import pipe, torus
 from shapes.lettering import lettering
 from shapes.model import Model
@@ -38,13 +38,13 @@ CHERRY = srgb("e0344c")
 BLUE_LED, VIOLET_LED = srgb("4a7bff"), srgb("c65bff")
 BLUE, RED, VIOLET, WARM = (0.12, 0.28, 1.0), (1.0, 0.1, 0.12), (0.7, 0.2, 1.0), (1.0, 0.66, 0.34)
 
-BAR = Bar("Cherry Club", [], (-26.654, -134.271), (-28.196, -130.150), door=(DOOR[0] + DOOR[1]) / 2)
+VENUE = Venue("Cherry Club", [], (-26.654, -134.271), (-28.196, -130.150), door=(DOOR[0] + DOOR[1]) / 2)
 LEFT = beside(ROOM[0], ROOM[3])
 RIGHT = beside(ROOM[2], ROOM[1])
 
 
 def build():
-    frame = BAR.frame()
+    frame = VENUE.frame()
     outside, room, glow = (Model(frame=frame.frame) for _ in range(3))
     mural = front(outside)
     lights = Lights(room, (0.05, 0.05, 0.08))
@@ -276,39 +276,39 @@ def hoop(model):
 def walkable():
     start, end, _ = BAY
     left, right, lintel = DOOR
-    BAR.opening([(-0.05, -0.3), (WIDTH + 0.05, -0.3), (WIDTH + 0.05, 0.25), (-0.05, 0.25)], top=5.3)
-    BAR.opening([(-0.5, 0.6), (4.8, 0.6), (4.8, 15.1), (-0.5, 15.1)], top=CEILING + 0.3)
-    BAR.dig([(-0.5, 0.3), (4.8, 0.3), (4.8, 15.1), (-0.5, 15.1)])
-    BAR.room(ROOM, FLOOR, CEILING, [0.5, 0.45, 0.95])
-    BAR.room(HALL, FLOOR, lintel, [0.9, 0.7, 0.65])
+    VENUE.opening([(-0.05, -0.3), (WIDTH + 0.05, -0.3), (WIDTH + 0.05, 0.25), (-0.05, 0.25)], top=5.3)
+    VENUE.opening([(-0.5, 0.6), (4.8, 0.6), (4.8, 15.1), (-0.5, 15.1)], top=CEILING + 0.3)
+    VENUE.dig([(-0.5, 0.3), (4.8, 0.3), (4.8, 15.1), (-0.5, 15.1)])
+    VENUE.room(ROOM, FLOOR, CEILING, [0.5, 0.45, 0.95])
+    VENUE.room(HALL, FLOOR, lintel, [0.9, 0.7, 0.65])
     climb = TREAD * (STEPS - 1)
-    BAR.floor((left, -TREAD * 1.5, 0), (right, -TREAD * 1.5, 0), (right, climb - TREAD * 0.5, FLOOR), (left, climb - TREAD * 0.5, FLOOR))
-    BAR.floor((left, climb - TREAD * 0.5, FLOOR), (right, climb - TREAD * 0.5, FLOOR), (right, 2.6, FLOOR), (left, 2.6, FLOOR))
-    BAR.floor(*((*p, FLOOR) for p in ROOM))
-    BAR.partition((0, 0), (left, 0), FOOT, TOP)
-    BAR.partition((right, 0), (WIDTH, 0), FOOT, TOP)
-    BAR.partition((left, 0), (left, 2.6), FOOT, CEILING)
-    BAR.partition((right, 0), (right, 2.6), FOOT, CEILING)
-    BAR.partition((left, 0), (right, 0), lintel, TOP)
-    BAR.partition(ROOM[0], (left, 2.6), FOOT, CEILING)
-    BAR.partition((right, 2.6), ROOM[1], FOOT, CEILING)
+    VENUE.floor((left, -TREAD * 1.5, 0), (right, -TREAD * 1.5, 0), (right, climb - TREAD * 0.5, FLOOR), (left, climb - TREAD * 0.5, FLOOR))
+    VENUE.floor((left, climb - TREAD * 0.5, FLOOR), (right, climb - TREAD * 0.5, FLOOR), (right, 2.6, FLOOR), (left, 2.6, FLOOR))
+    VENUE.floor(*((*p, FLOOR) for p in ROOM))
+    VENUE.partition((0, 0), (left, 0), FOOT, TOP)
+    VENUE.partition((right, 0), (WIDTH, 0), FOOT, TOP)
+    VENUE.partition((left, 0), (left, 2.6), FOOT, CEILING)
+    VENUE.partition((right, 0), (right, 2.6), FOOT, CEILING)
+    VENUE.partition((left, 0), (right, 0), lintel, TOP)
+    VENUE.partition(ROOM[0], (left, 2.6), FOOT, CEILING)
+    VENUE.partition((right, 2.6), ROOM[1], FOOT, CEILING)
     for a, b in ((ROOM[1], ROOM[2]), (ROOM[2], ROOM[3]), (ROOM[3], ROOM[0])):
-        BAR.partition(a, b, FOOT, CEILING)
-    BAR.obstacle(plan_box(LEFT, *COUNTER), FLOOR, FLOOR + 1.12)
+        VENUE.partition(a, b, FOOT, CEILING)
+    VENUE.obstacle(plan_box(LEFT, *COUNTER), FLOOR, FLOOR + 1.12)
     for s in COUNTER[:2]:
-        BAR.partition(LEFT(s, 0), LEFT(s, COUNTER[2]), FLOOR, FLOOR + 1.12)
-    BAR.obstacle(plan_box(RIGHT, 4.9, 11.4, 0, 0.5), FLOOR, FLOOR + 0.95)
+        VENUE.partition(LEFT(s, 0), LEFT(s, COUNTER[2]), FLOOR, FLOOR + 1.12)
+    VENUE.obstacle(plan_box(RIGHT, 4.9, 11.4, 0, 0.5), FLOOR, FLOOR + 0.95)
     for i in range(3):
-        BAR.obstacle(plan_box(RIGHT, 5.8 + i * 2.1, 6.2 + i * 2.1, 0.75, 1.15), FLOOR, FLOOR + 0.74)
+        VENUE.obstacle(plan_box(RIGHT, 5.8 + i * 2.1, 6.2 + i * 2.1, 0.75, 1.15), FLOOR, FLOOR + 0.74)
     u, v = PILLAR
-    BAR.obstacle([(u - 0.2, v - 0.2), (u + 0.2, v - 0.2), (u + 0.2, v + 0.2), (u - 0.2, v + 0.2)], FLOOR, CEILING)
-    BAR.obstacle([(1.3, 13.7), (3.3, 13.7), (3.3, 14.5), (1.3, 14.5)], FLOOR, FLOOR + 1)
-    BAR.patron(2.3, 14.72, FLOOR, (2.3, 12))
+    VENUE.obstacle([(u - 0.2, v - 0.2), (u + 0.2, v - 0.2), (u + 0.2, v + 0.2), (u - 0.2, v + 0.2)], FLOOR, CEILING)
+    VENUE.obstacle([(1.3, 13.7), (3.3, 13.7), (3.3, 14.5), (1.3, 14.5)], FLOOR, FLOOR + 1)
+    VENUE.patron(2.3, 14.72, FLOOR, (2.3, 12))
     for s in (2.6, 5.4):
-        BAR.patron(*LEFT(s, 0.75), FLOOR, LEFT(s, 3))
+        VENUE.patron(*LEFT(s, 0.75), FLOOR, LEFT(s, 3))
     for s in (1.8, 2.8, 4.7, 6.6):
-        BAR.patron(*LEFT(s, COUNTER[3] + 0.45), FLOOR, LEFT(s + 0.1, 1))
+        VENUE.patron(*LEFT(s, COUNTER[3] + 0.45), FLOOR, LEFT(s + 0.1, 1))
     for u, v, towards in ((3.0, 6.2, (3.5, 6.9)), (3.3, 9.9, (2.8, 10.6)), (3.0, 11.9, (3.7, 12.3)), (3.8, 12.3, (3.0, 11.9)), (1.2, 12.0, (1.6, 12.7)), (1.7, 12.9, (1.2, 12.0)), (2.5, 12.8, (2.3, 14)), (0.5, 12.9, (1.7, 12.9)), (3.3, 13.1, (2.3, 14))):
-        BAR.patron(u, v, FLOOR, towards)
+        VENUE.patron(u, v, FLOOR, towards)
     for u, v, towards in ((1.1, -0.9, (1.9, -1.2)), (1.9, -1.2, (1.1, -0.9)), (4.3, -1.3, (3.2, 0))):
-        BAR.patron(u, v, 0.0, towards)
+        VENUE.patron(u, v, 0.0, towards)

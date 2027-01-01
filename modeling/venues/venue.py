@@ -1,4 +1,4 @@
-"""A bar whose door is open: where it stands, and where people can walk, stand and bump into things inside."""
+"""A bar or shop whose door is open: where it stands, and where people can walk, stand and bump into things inside."""
 from math import atan2, degrees, hypot
 
 from shapes.model import Model
@@ -7,10 +7,10 @@ from shapes.walls import along
 from sites.walkway import plan_of
 
 
-class Bar:
+class Venue:
     """Its plan runs from `start`, on the left as seen from the street: u along the front and v into the building.
 
-    Heights are metres above the pavement at the door. `references` are the buildings it replaces; a bar on the ground
+    Heights are metres above the pavement at the door. `references` are the buildings it replaces; one on the ground
     floor of someone else's building has `openings` instead.
     """
 

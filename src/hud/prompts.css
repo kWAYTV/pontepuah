@@ -1,0 +1,81 @@
+.prompts {
+  position: absolute;
+  bottom: calc(var(--edge-bottom) + 64px);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(92vw, 520px);
+  translate: -50% 0;
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 18px 8px 10px;
+  border-radius: 14px;
+  background: var(--night);
+  color: #fff;
+  font-weight: 600;
+  text-align: left;
+  text-shadow: none;
+}
+
+.prompt:hover:enabled {
+  background: var(--night-light);
+}
+
+.prompt kbd {
+  flex-shrink: 0;
+}
+
+.prompt-icon {
+  display: grid;
+}
+
+.prompt-job {
+  display: grid;
+  line-height: 1.25;
+}
+
+.prompt-job b {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.prompt-job span {
+  font-weight: 400;
+}
+
+.first-steps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.touch .prompt {
+  min-height: 56px;
+  padding-left: 16px;
+}
+
+.touch .prompt kbd,
+.touch .prompt-vehicle {
+  display: none;
+}
+
+.touch .prompts {
+  bottom: 188px;
+}
+
+@media (orientation: landscape) {
+  .touch .prompts {
+    bottom: calc(var(--edge-bottom) + 56px);
+    max-width: 46vw;
+  }
+}

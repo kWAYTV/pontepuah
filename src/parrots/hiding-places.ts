@@ -1,0 +1,23 @@
+/** Names as they appear on the map. */
+export const HIDING_PLACES = [
+  'Papagaio Ravachol',
+  'Capela da Virxe Peregrina',
+  'Real Basílica de Santa María a Maior',
+  'Ruínas de San Domingos',
+  'Igrexa de San Bartolomeu de Pontevedra',
+  'Convento de Santa Clara',
+  'Praza da Leña',
+  'Praza das Cinco Rúas',
+  'Praza de Méndez Núñez',
+  'Teatro Principal',
+  'Mercado de Abastos de Pontevedra',
+  'Pazo de Mugartegui',
+  'Ponte do Burgo',
+  'Labirinto de Pontevedra',
+  'Estadio Municipal de Pasarón',
+  'Porto Deportivo de Pontevedra',
+  'Estación de Autobuses de Pontevedra',
+  'Igrexa da Virxe do Camiño',
+  'Lavadoiro da Seca',
+  'Campus Universitario de Pontevedra',
+]

@@ -1,0 +1,47 @@
+.touch-stick,
+.touch-buttons {
+  position: fixed;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-stick {
+  left: max(24px, env(safe-area-inset-left));
+  display: grid;
+  place-items: center;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  background: rgb(29 36 48 / 0.35);
+}
+
+.touch-stick span {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgb(243 240 232 / 0.85);
+}
+
+.touch-buttons {
+  right: max(24px, env(safe-area-inset-right));
+  display: grid;
+  grid-template-columns: repeat(2, 64px);
+  direction: rtl;
+  gap: 14px;
+}
+
+.touch-button {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgb(29 36 48 / 0.55);
+  color: #fff;
+}
+
+.touch-button:active {
+  background: var(--maroon);
+}

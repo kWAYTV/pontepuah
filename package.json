@@ -1,0 +1,36 @@
+{
+  "name": "pontepuah",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "city": "node city-data/build/build-city.ts",
+    "facades": "node city-data/build/measure-facades.ts",
+    "deploy:cloudflare": "pnpm build && pnpm dlx wrangler deploy",
+    "inspect": "node inspection/walk-every-street.ts",
+    "inspect:obstacles": "node inspection/find-road-obstacles.ts",
+    "people": "node modeling/people/pack.ts",
+    "murals": "node modeling/murals/paint-buho-azul.ts && node modeling/murals/paint-groove-house.ts",
+    "models": "blender -b --factory-startup -P modeling/export/build.py"
+  },
+  "dependencies": {
+    "@fontsource/overpass": "^6.0.2",
+    "earcut": "^3.3.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@duckdb/node-api": "2.0.1-r.2",
+    "@types/earcut": "^3.2.4",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "fflate": "^0.8.4",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules
+dist
+.cache
+.wrangler
+.env
+*.blend1
+__pycache__

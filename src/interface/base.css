@@ -1,0 +1,136 @@
+:root {
+  --granite: #f3f0e8;
+  --ink: #1d2430;
+  --plate: #1c3f7c;
+  /** Panels over the city. */
+  --night: rgb(20 26 36 / 0.94);
+  --night-light: rgb(44 54 72 / 0.94);
+  --maroon: #8c1530;
+  --maroon-dark: #721026;
+  --alert: #c8102e;
+  --radius: 10px;
+  --edge-top: max(16px, env(safe-area-inset-top));
+  --edge-right: max(16px, env(safe-area-inset-right));
+  --edge-bottom: max(16px, env(safe-area-inset-bottom));
+  --edge-left: max(16px, env(safe-area-inset-left));
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #9fb4c0;
+  color: var(--ink);
+  font: 400 16px/1.4 Overpass, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#city {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#city:active {
+  cursor: grabbing;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 2px 8px 0;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 15px/1 Overpass, system-ui, sans-serif;
+  text-shadow: none;
+}
+
+.button {
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.14);
+  font-weight: 600;
+}
+
+.button:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+
+.button.primary {
+  background: var(--maroon);
+  color: #fff;
+}
+
+.button.primary:hover {
+  background: var(--maroon-dark);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

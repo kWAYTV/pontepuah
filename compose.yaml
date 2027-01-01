@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    image: pontepuah
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp, /data, /config]
+    ports: ['127.0.0.1:8080:8080']
+
+  # docker compose --profile tunnel up -d
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: [tunnel]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on: [web]

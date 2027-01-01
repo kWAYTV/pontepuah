@@ -1,0 +1,246 @@
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.65);
+}
+
+/* The money stays, because the garage needs it. */
+.menu-open .hud > :not(.hud-corner),
+.menu-open .hud-corner button,
+.menu-open .touch-controls {
+  visibility: hidden;
+}
+
+.hud button {
+  pointer-events: auto;
+}
+
+.hud-corner {
+  position: absolute;
+  top: var(--edge-top);
+  right: var(--edge-right);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.euros {
+  padding: 9px 16px 5px;
+  border-radius: 24px;
+  background: var(--night);
+  text-shadow: none;
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.round-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--night);
+  color: #fff;
+}
+
+.round-button:hover {
+  background: var(--night-light);
+}
+
+.minimap {
+  position: absolute;
+  left: var(--edge-left);
+  bottom: var(--edge-bottom);
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 4px var(--granite), 0 2px 10px rgb(0 0 0 / 0.4);
+}
+
+.minimap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.street-plate {
+  position: absolute;
+  bottom: var(--edge-bottom);
+  left: 50%;
+  translate: -50% 0;
+  max-width: min(46vw, 520px);
+  padding: 9px 20px 6px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background: var(--plate);
+  outline: 3px solid var(--plate);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: none;
+}
+
+.speedometer {
+  position: absolute;
+  right: var(--edge-right);
+  bottom: var(--edge-bottom);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 18px;
+}
+
+.speedometer b {
+  display: inline-block;
+  min-width: 2.2ch;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.too-fast b {
+  color: #ff8d7a;
+}
+
+.limit-sign {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding-top: 4px;
+  border: 6px solid var(--alert);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.job-card {
+  position: absolute;
+  top: var(--edge-top);
+  left: var(--edge-left);
+  display: grid;
+  max-width: min(400px, 60vw);
+  padding: 12px 18px 10px;
+  border-radius: 14px;
+  background: var(--night);
+  text-shadow: none;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.job-card b {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.job-card span {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.hurry {
+  color: #ff8d7a;
+}
+
+.notices {
+  position: fixed;
+  z-index: 3;
+  top: 18vh;
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 86vw;
+  pointer-events: none;
+}
+
+.notices p {
+  padding: 13px 22px 10px;
+  border-radius: var(--radius);
+  background: var(--granite);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.3);
+  font-size: 19px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.touch .minimap {
+  top: var(--edge-top);
+  bottom: auto;
+  width: 108px;
+  height: 108px;
+}
+
+.touch .job-card {
+  left: calc(var(--edge-left) + 124px);
+  max-width: calc(100vw - 250px);
+  font-size: 16px;
+}
+
+.touch .job-card b {
+  font-size: 24px;
+}
+
+.touch .street-plate {
+  max-width: 40vw;
+  padding: 7px 14px 4px;
+  font-size: 16px;
+}
+
+.touch .speedometer {
+  bottom: auto;
+  top: calc(var(--edge-top) + 60px);
+  gap: 8px;
+  font-size: 14px;
+}
+
+.touch .speedometer b {
+  font-size: 32px;
+}
+
+.touch .limit-sign {
+  width: 40px;
+  height: 40px;
+  border-width: 5px;
+  font-size: 15px;
+}
+
+@media (orientation: portrait) and (width < 760px) {
+  .touch .street-plate {
+    top: var(--edge-top);
+    bottom: auto;
+    left: calc(var(--edge-left) + 126px);
+    translate: none;
+    max-width: calc(100vw - 230px);
+  }
+
+  .touch .euros {
+    position: absolute;
+    top: 56px;
+    right: 0;
+    padding: 6px 12px 2px;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+
+  .touch .speedometer {
+    top: calc(var(--edge-top) + 100px);
+  }
+
+  .touch .job-card {
+    top: calc(var(--edge-top) + 124px);
+    left: var(--edge-left);
+    max-width: 62vw;
+  }
+}

@@ -1,0 +1,125 @@
+.settings {
+  display: grid;
+  gap: 8px;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 52px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.setting legend {
+  float: left;
+  padding: 0;
+}
+
+.setting [type='range'] {
+  flex: 1;
+  height: 44px;
+  accent-color: #fff;
+}
+
+.setting output {
+  width: 3.2em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.setting [type='checkbox'] {
+  position: relative;
+  width: 56px;
+  height: 32px;
+  margin: 0;
+  appearance: none;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.22);
+  cursor: pointer;
+}
+
+.setting [type='checkbox']::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.15s;
+}
+
+.setting [type='checkbox']:checked {
+  background: #3b77d8;
+}
+
+.setting [type='checkbox']:checked::after {
+  translate: 24px 0;
+}
+
+.choice {
+  display: flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.choice label {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.choice label:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice label:has(:checked) {
+  background: var(--plate);
+}
+
+.choice label:has(:focus-visible) {
+  outline: 3px solid #fff;
+}
+
+.keyboard-help {
+  margin-top: 16px;
+}
+
+.keyboard-help h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.keyboard-help dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 12px 0 0;
+}
+
+.keyboard-help dt {
+  display: flex;
+  gap: 4px;
+}
+
+.keyboard-help dd {
+  margin: 0;
+}

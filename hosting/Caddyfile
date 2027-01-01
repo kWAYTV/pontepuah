@@ -1,0 +1,28 @@
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	root * /srv
+	file_server {
+		hide _headers
+	}
+
+	encode zstd gzip {
+		match header Content-Type text/*
+		match header Content-Type application/json*
+		match header Content-Type application/manifest+json*
+		match header Content-Type image/svg+xml*
+		match header Content-Type model/gltf-binary*
+		match header Content-Type application/octet-stream*
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+
+	@versioned path /assets/* /city/* /models/*
+	header @versioned Cache-Control "public, max-age=31536000, immutable"
+}

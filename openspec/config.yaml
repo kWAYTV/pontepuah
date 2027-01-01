@@ -1,0 +1,15 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  The game must work in phone browsers as well as on computers. Every design covers touch, keyboard and slow devices.
+  Nothing at run time may cost money per visitor: static files only, no paid services, no server.
+  City data must come from free sources whose licence allows publishing it. New sources are credited in the game and in NOTICE.md.
+  Folders in src/ are named after things in the game. No utils, common, helpers, services or managers.
+  Texts in the game exist in Galician and Spanish.
+
+rules:
+  specs:
+    - Describe what players or data maintainers can observe, never classes or files.
+  tasks:
+    - End with checking the change in a real browser, at computer and phone sizes.

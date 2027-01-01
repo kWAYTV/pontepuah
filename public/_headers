@@ -1,0 +1,15 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=31536000
+
+/city/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=31536000
+
+/people/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=31536000
+
+/models/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=31536000

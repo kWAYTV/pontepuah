@@ -1,0 +1,11 @@
+[
+  { "listed": "Fifty Club", "name": "Cherry Club", "trade": "club", "source": "https://site.fourvenues.com/en/cherry-club" },
+  { "listed": "Intersport Piñeiro", "name": "Sprinter", "trade": "sport", "source": "https://www.pontevedraviva.com/es/especial/2026-pontevedra-capital-escaparates-tiendas-revolucion-comercial_524053_102.html" },
+  { "listed": "Opel Aelsa", "name": "Flexicar", "source": "https://www.pontevedraviva.com/es/especial/2026-pontevedra-capital-escaparates-tiendas-revolucion-comercial_524053_102.html" },
+  { "listed": "Sala Zennet", "name": "Sala Zennet", "trade": "club", "utm": [528876, 4698210], "source": "https://www.planomato.com/es/pontevedra/v/sala-zennet" },
+  { "listed": "Prénatal", "closed": true, "source": "https://www.pontevedraviva.com/es/general/primaprix-desembarca-pontevedra-primer-supermercado-outlet_522034_102.html" },
+  { "listed": "Pub Fetiche", "closed": true, "source": "https://www.paxinasgalegas.es/pubs-pontevedra-443ep_295ay.html" },
+  { "listed": "MoMa Music Hall", "closed": true, "source": "https://www.paxinasgalegas.es/pubs-pontevedra-443ep_295ay.html" },
+  { "name": "Rilly", "trade": "fashion", "utm": [529391.9975, 4697656.338], "source": "https://www.pontevedraviva.com/es/especial/2026-pontevedra-capital-escaparates-tiendas-revolucion-comercial_524053_102.html" },
+  { "name": "Hunter Smash", "trade": "restaurant", "utm": [529135.207, 4697934.452], "source": "https://www.paxinasgalegas.es/hunter-smash-724283em.html" }
+]

@@ -44,9 +44,9 @@ class Bar:
         """`light` is the colour it gives to the people inside."""
         self.rooms.append({"ring": [self._place(*point) for point in ring], "floor": floor, "ceiling": ceiling, "light": light})
 
-    def opening(self, ring):
-        """A convex part of the building around it, which loses its ground floor there."""
-        self.openings.append([self._place(*point) for point in ring])
+    def opening(self, ring, top=None):
+        """A convex part of the building around it, which loses its ground floor there. `top` is the height of a front taller than usual."""
+        self.openings.append({"ring": [self._place(*point) for point in ring], **({"top": top} if top else {})})
 
     def dig(self, ring):
         """Takes the ground away over a room below the street. The ring is convex."""

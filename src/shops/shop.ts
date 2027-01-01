@@ -24,13 +24,18 @@ export interface Shop {
 
 const AWNINGS = ['#7c2327', '#1f4a3a', '#e6dfcd', '#24364f', '#b9793a']
 
+function numberOf(name: string): number {
+  return [...name].reduce((sum, letter) => (sum * 31 + letter.codePointAt(0)!) % 9973, 7)
+}
+
 export function readShops(records: ShopfrontRecord[], heights: HeightPatch): Shop[] {
   return records.map((record) => {
     const x = record.x / UNITS_PER_METRE
     const z = record.z / UNITS_PER_METRE
     const heading = (record.heading * Math.PI) / 180
     const look = TRADE_LOOKS[record.trade]
-    const luck = (n: number) => seededRandom(Math.abs(record.x) + n * 7, Math.abs(record.z))
+    // By name, so that all the windows of one shop look alike.
+    const luck = (n: number) => seededRandom(numberOf(record.name) + n * 7, record.name.length)
     const [background, letters] = look.signs[Math.floor(luck(1) * look.signs.length)]
     return {
       name: record.name,

@@ -26,7 +26,7 @@ const NARROWEST = 2.6
 const FREE_IN_FRONT = [0.6, 1.4, 2.5]
 const CELL = 30
 
-/** Gives every shop the closest free stretch of wall that looks out on a street or a square. */
+/** Gives every shop the closest free stretch of wall that looks out on a street or a square, in its own building if it is known. */
 export function placeShopfronts(shops: Shop[], buildings: Building[]): Shopfront[] {
   const cells = new Map<string, Building[]>()
   for (const building of buildings) {
@@ -50,20 +50,35 @@ export function placeShopfronts(shops: Shop[], buildings: Building[]): Shopfront
   }
 
   const taken = new Set<Space>()
-  return shops.flatMap((shop) => {
-    let best: { space: Space; distance: number } | undefined
-    for (const building of near(shop)) {
+  const closest = (shop: Shop, among: Building[]) => {
+    let best: { space: Space; building: Building; distance: number } | undefined
+    for (const building of among) {
       // Standing inside a building is a strong hint, even when another one's wall is closer.
       const isHome = contains(building.rings[0], shop)
       for (const space of spacesOf(building)) {
         const distance = Math.hypot(space.x - shop.x, space.z - shop.z) - (isHome ? 12 : 0)
-        if (!taken.has(space) && distance < (best?.distance ?? FARTHEST)) best = { space, distance }
+        if (!taken.has(space) && distance < (best?.distance ?? FARTHEST)) best = { space, building, distance }
       }
     }
+    return best
+  }
+  return shops.toSorted((a, b) => certainty(b) - certainty(a)).flatMap((shop) => {
+    const around = near(shop)
+    const best = closest(shop, around.filter(({ reference }) => reference === shop.home)) ?? closest(shop, around)
     if (!best) return []
-    taken.add(best.space)
-    return [{ ...shop, ...best.space }]
+    const { reach = 0 } = shop
+    const home = reach ? around.filter(({ reference }) => reference === best.building.reference) : [best.building]
+    const all = home.flatMap(spacesOf).filter((space) => space === best.space || (!taken.has(space) && Math.hypot(space.x - shop.x, space.z - shop.z) < reach))
+    return all.map((space) => {
+      taken.add(space)
+      return { ...shop, ...space }
+    })
   })
+}
+
+/** Shops whose place is known choose their wall before the others. */
+function certainty({ home, reach }: Shop): number {
+  return reach ? 2 : home ? 1 : 0
 }
 
 /** A wall with a way through has no room for a shop. */

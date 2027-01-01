@@ -21,6 +21,8 @@ LANDMARKS = [
     "mercado_abastos",
     "liceo_teatro",
     "edificio_moderno",
+    "casino_mercantil",
+    "afundacion",
     "subdelegacion",
     "instituto_valle_inclan",
     "santa_clara",
@@ -37,6 +39,18 @@ LANDMARKS = [
     "comisaria_nacional",
     "garda_civil",
     "policia_autonomica",
+    "conservatorio",
+    "calasancio",
+    "piscinas_campolongo",
+    "explanada_cruz_caidos",
+    "hospital_dominguez",
+    "adeslas",
+    "facultade_belas_artes",
+    "escola_normal",
+    "banco_espana",
+    "correos",
+    "virxe_do_camino",
+    "estacion_tren",
 ]
 MONUMENTS = [
     "ravachol", "fonte_ferraria", "valle_inclan", "heroes_ponte_sampaio", "cafe_moderno", "teucro", "fiel_contraste",
@@ -45,7 +59,7 @@ MONUMENTS = [
     "muller_galinas", "fonte_peirao", "manuel_barreiro", "labirinto", "casina", "saavedra", "piramide", "xustos",
     "estela", "pontevedra_line", "folie",
 ]
-BARS = ["ptv", "buho_azul", "groove_house", "animas", "tropicana", "zennet"]
+BARS = ["ptv", "buho_azul", "groove_house", "animas", "tropicana", "zennet", "la_cueva", "cherry_club"]
 GROUPS = {"vehicles": VEHICLES, "props": PROPS, "monuments": MONUMENTS, "landmarks": LANDMARKS, "bars": BARS}
 
 

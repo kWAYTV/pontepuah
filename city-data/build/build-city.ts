@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { correctShops } from '../shops/correct-shops.ts'
 import { railShore, readBarriers } from '../barriers/barriers.ts'
+import { withoutModelled } from '../barriers/without-modelled.ts'
 import { readDescribedFacades } from '../facades/described-facades.ts'
 import { digUnderpasses } from '../bridges/underpasses.ts'
 import { laySidewalks } from '../streets/sidewalks.ts'
@@ -41,13 +42,15 @@ import { landingHeights, profileStreets } from '../streets/street-profile.ts'
 import type { Point } from '../geography/projection.ts'
 import { readPlaces } from '../shops/places.ts'
 import { readSea } from '../ground/sea.ts'
+import { sendHome } from '../shops/send-home.ts'
 import { placeShopfronts } from '../shops/shopfronts.ts'
-import { readShops } from '../shops/shops.ts'
+import { readShops, type Shop } from '../shops/shops.ts'
 import { readStreets } from '../streets/streets.ts'
 import { prepareGround } from '../ground/terrain.ts'
 import { findTrees } from '../plants/trees.ts'
 import { readAerialPhoto } from '../sources/aerial-photo.ts'
 import { readBusinesses } from '../sources/businesses.ts'
+import { readDoors } from '../sources/doors.ts'
 import { readCadastre } from '../sources/cadastre.ts'
 import { readElevation } from '../sources/elevation.ts'
 import { readFacadeColors } from '../sources/facade-colors.ts'
@@ -58,7 +61,7 @@ import { tileFiles } from './tile-files.ts'
 
 const OUTPUT = join(import.meta.dirname, '../../public/city')
 
-const [map, elevation, cadastre, heightAt, plantHeightAt, photoAt, facades, modelled, bars, businesses, described, monuments, objects] = await Promise.all([
+const [map, elevation, cadastre, heightAt, plantHeightAt, photoAt, facades, modelled, bars, businesses, doors, described, monuments, objects] = await Promise.all([
   readOpenStreetMap(),
   readElevation(),
   readCadastre(),
@@ -69,6 +72,7 @@ const [map, elevation, cadastre, heightAt, plantHeightAt, photoAt, facades, mode
   readLandmarks(),
   readBars(),
   readBusinesses(),
+  readDoors(),
   readDescribedFacades(),
   readMonuments(),
   readStreetObjects(),
@@ -116,9 +120,13 @@ const nearbyStreets = new NearbyStreets(streets)
 const isBuilt = (point: Point) => occupied.isBuilt(point)
 const isInside = (point: Point) => occupied.isInside(point)
 const surveyedTrees = findTrees(map, land, occupied, nearbyStreets, terrain, plantHeightAt)
-const barriers = [...readBarriers(map, nearbyStreets), ...railShore(sea, nearbyStreets)]
-const shops = await correctShops(readShops(map, businesses, described, buildings))
-const shopfronts = placeShopfronts(shops.filter(({ name }) => !bars.some(({ shop }) => shop === name)), buildings)
+const solidParts = landmarks.flatMap(({ collision }) => collision.map((ring) => ring.map(([x, z]) => ({ x, z }))))
+const mappedBarriers = readBarriers(map, nearbyStreets)
+const barriers = [...withoutModelled(mappedBarriers, solidParts), ...railShore(sea, nearbyStreets)]
+const shops = sendHome(await correctShops(readShops(map, businesses, described, buildings)), doors)
+/** Landmarks and bars have their own fronts in their models. */
+const needsFront = ({ name, home }: Shop) => !bars.some(({ shop }) => shop === name) && !(home && replaced.has(home))
+const shopfronts = placeShopfronts(shops.filter(needsFront), buildings)
 const surveyedFurniture = [...readFurniture(objects, nearbyStreets, monuments, isInside), ...furnishShopfronts(shopfronts, land, nearbyStreets, isBuilt)]
 const isFree = (point: Point) => !nearbyStreets.isOnRoadway(point) && !isInside(point)
 const allFurniture = [...surveyedFurniture, ...lightStreets(streets, (point) => isFree(point) && !nearbyStreets.isStreetWithin(point, 0.25), [...surveyedTrees, ...surveyedFurniture, ...monuments])]
@@ -134,7 +142,7 @@ await Promise.all([
   save('streets', streetsFile(streets, bridges, crossings)),
   save('land', landFile(land, sea)),
   save('places', placesFile(places)),
-  save('landmarks', [...settled, ...settleMonuments(monuments, terrain, buildings)]),
+  save('landmarks', [...settled, ...settleMonuments(monuments, terrain)]),
   save('horizon', horizonFile(terrain)),
   ...tileFiles(terrain, buildings, findBlindWalls(buildings, landmarkGround), barriers, shopfronts, trees, furniture, parked).map(({ column, row, file }) => save(`tiles/${column}-${row}`, file)),
 ])

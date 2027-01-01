@@ -146,7 +146,7 @@ export class World {
       },
       quality,
     )
-    this.landmarks = new Landmarks(landmarks, models, walls, quality.detailDistance)
+    this.landmarks = new Landmarks(landmarks, models, walls, quality.viewDistance, quality.detailDistance)
     this.insides = new LandmarkInsides(this.open, models)
     this.patrons = new Patrons(this.open, this.rooms, people)
     this.scene.add(this.landmarks, this.insides, this.patrons)
@@ -161,7 +161,7 @@ export class World {
     this.crowd.update(seconds, player)
     if (player.vehicle) player.vehicle.takeRecoil(this.striking.of(player.vehicle))
     this.traffic.update(seconds, player)
-    this.landmarks.showStatuesNear(player.x, player.z)
+    this.landmarks.showNear(player.x, player.z)
     this.insides.showNear(player.x, player.z)
     this.patrons.update(seconds, player, this.daylight.night.value > 0.5)
     this.furniture.update(player.x, player.z)

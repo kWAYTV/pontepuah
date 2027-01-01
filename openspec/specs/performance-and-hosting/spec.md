@@ -12,6 +12,10 @@ Only the surroundings of the player SHALL be downloaded.
 - **WHEN** the player gets near a part of the city that isn't loaded
 - **THEN** it is downloaded in the background, and distant parts are freed
 
+#### Scenario: A landmark far away
+- **WHEN** the player starts in A Peregrina
+- **THEN** the train station isn't downloaded until they get near
+
 ### Requirement: Adapting to the device
 The game SHALL choose a graphics level for the device, let the player change it, and lower the resolution when frames are slow.
 

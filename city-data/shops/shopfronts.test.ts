@@ -16,3 +16,14 @@ test('a shop leaves an open ground floor alone', () => {
   const [front] = placeShopfronts([shop], [{ ...house, passages: [0] }])
   expect(front.z).not.toBe(0)
 })
+
+test('a shop opens in the building of its address, even when another wall is closer', () => {
+  const neighbour = { reference: 'next', center: { x: 7.5, z: 6 }, rings: [ring.map(({ x, z }) => ({ x: x + 5, z }))] } as unknown as Building
+  const [front] = placeShopfronts([{ ...shop, home: 'next' }], [house, neighbour])
+  expect(front.x).toBeGreaterThan(5)
+})
+
+test('a shop with a whole corner has a window in every wall within its reach', () => {
+  const fronts = placeShopfronts([{ ...shop, x: 5, z: 0, reach: 5 }], [house])
+  expect(new Set(fronts.map(({ heading }) => heading.toFixed(1))).size).toBe(2)
+})

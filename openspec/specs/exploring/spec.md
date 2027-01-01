@@ -12,6 +12,17 @@ The player SHALL walk, run and jump, be stopped by walls, and be able to cross b
 - **WHEN** the player walks against a wall
 - **THEN** they slide along it without entering
 
+### Requirement: Landmarks
+The buildings that people in Pontevedra know by name SHALL be modelled from photos, in the place of the plain building the Cadastre has there.
+
+#### Scenario: Looking for Teucro
+- **WHEN** the player stands in Praza de San Xosé
+- **THEN** the archer is on the clock tower of Afundación
+
+#### Scenario: The cross in the Alameda
+- **WHEN** the player comes along the Gran Vía
+- **THEN** the Cruz dos Caídos faces them, and its steps lead up to the lawn
+
 ### Requirement: Terraces and stairs
 People SHALL be able to walk on the terraces, stairs and courts of the landmarks, and railings SHALL stop them at the edges.
 
@@ -20,7 +31,7 @@ People SHALL be able to walk on the terraces, stairs and courts of the landmarks
 - **THEN** they stand on the terrace of the church
 
 ### Requirement: Bars with an inside
-El Búho Azul, PTV, The Groove House, Ánimas, Discoteca Tropicana and Sala Zennet SHALL have their doors open, with their real rooms, light and people inside. Music SHALL be heard inside, and muffled from the street.
+El Búho Azul, PTV, The Groove House, Ánimas, Discoteca Tropicana, Sala Zennet, La Cueva and Cherry Club SHALL have their doors open, with their real rooms, light and people inside. Music SHALL be heard inside, and muffled from the street.
 
 #### Scenario: Going into PTV
 - **WHEN** the player walks through its door and up the stairs
@@ -37,6 +48,18 @@ El Búho Azul, PTV, The Groove House, Ánimas, Discoteca Tropicana and Sala Zenn
 #### Scenario: Going down to Tropicana
 - **WHEN** the player goes through its door in Rúa Benito Corbal and down the stairs
 - **THEN** they are in the club, below the street
+
+#### Scenario: Reaching Ánimas without steps
+- **WHEN** the player comes down the pavement of Rúa do Barón
+- **THEN** a ramp leads to its terrace
+
+#### Scenario: Finding Cherry Club
+- **WHEN** the player walks along Rúa Don Gonzalo
+- **THEN** its tall black front has its name in burning letters
+
+#### Scenario: Going upstairs in La Cueva
+- **WHEN** the player walks past the bar to the back and climbs the stairs
+- **THEN** they stand on the landing over the sofa
 
 #### Scenario: Looking around inside
 - **WHEN** the player turns the camera in a room

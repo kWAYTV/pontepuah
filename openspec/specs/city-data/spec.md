@@ -72,11 +72,27 @@ A building described from its facade photo SHALL have the material, colors, floo
 - **THEN** its facade is typical of its age and use, in its measured color
 
 ### Requirement: Real shops
-Shops, bars, banks and hotels from OpenStreetMap and Overture Maps SHALL have a shopfront with their name on a wall that faces open ground.
+Shops, bars, banks and hotels from OpenStreetMap and Overture Maps SHALL have a shopfront with their name on a wall that faces open ground. A shop whose address the Cadastre knows SHALL be in the building of that address.
 
 #### Scenario: Two sources know the same shop
 - **WHEN** both list a shop with the same name nearby
 - **THEN** it appears once
+
+#### Scenario: The point of a shop is in the next building
+- **WHEN** a list puts Pub Otto in another street than its address, Rúa Licenciado Francisco de Paula Cousiño 12
+- **THEN** its shopfront is at that number
+
+#### Scenario: A name with a typing error
+- **WHEN** two lists write the long name of one shop with a letter or two of difference
+- **THEN** it appears once
+
+#### Scenario: A shop on a corner
+- **WHEN** a correction says that a shop turns the corner, as Taberna Zentola does
+- **THEN** it has windows in both streets, with the same look
+
+#### Scenario: A shop in a modelled building
+- **WHEN** a shop is in a building that is a landmark, as Burger King is
+- **THEN** it has only the front of its model
 
 #### Scenario: A club by day
 - **WHEN** it is daytime
@@ -99,6 +115,10 @@ Walls, fences and hedges from OpenStreetMap SHALL stand in the city, and railing
 #### Scenario: Someone walks to the river
 - **WHEN** the player reaches a railing on foot or by car
 - **THEN** it stops them
+
+#### Scenario: A wall that a model already has
+- **WHEN** the map draws the wall around the Cruz dos Caídos, which its model has too
+- **THEN** only the one of the model stands
 
 ### Requirement: Level streets
 Streets SHALL be level from side to side and with the streets they touch, and squares SHALL be free of the survey's bumps.
@@ -178,7 +198,7 @@ Monuments, benches, bins, bus stops, bicycle racks and stone crosses SHALL stand
 - **THEN** the statue of the parrot is there
 
 ### Requirement: Corrected shops
-Closed, renamed and missing shops SHALL be corrected by hand, each with the page that shows it.
+Closed, renamed, missing and misplaced shops SHALL be corrected by hand, each with the page that shows it.
 
 #### Scenario: A club changes its name
 - **WHEN** a list still has Fifty Club

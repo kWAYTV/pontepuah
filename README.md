@@ -2,10 +2,10 @@
 
 Pontevedra as a browser game: walk and drive through its real streets, on a computer or a phone.
 
-- 5 × 5 km with 8,519 stretches of street, about 29,800 building parts, 71,600 trees and 2,074 shopfronts with their real names
+- 5 × 5 km with 8,507 stretches of street, about 29,600 building parts, 71,600 trees and 2,046 shopfronts with their real names
 - Building heights measured by laser, roof colors from the aerial photo, and wall colors from the Cadastre's facade photos
-- 26 landmarks and 29 monuments modelled in Blender, from A Peregrina and San Francisco to Ravachol
-- El Búho Azul, PTV, The Groove House, Ánimas, Discoteca Tropicana and Sala Zennet, open, with their bars, lights and music
+- 45 landmarks and 29 monuments modelled in Blender, from A Peregrina and San Francisco to Ravachol
+- El Búho Azul, PTV, The Groove House, Ánimas, Discoteca Tropicana, Sala Zennet, La Cueva and Cherry Club, open, with their bars, lights and music
 - Car parks with cars to take, and benches, bus stops and terraces where they are in the city
 - People in the street who need a taxi or a delivery, a race over four bridges, and twenty hidden parrots
 - Galician and Spanish
@@ -49,7 +49,7 @@ docker compose --profile tunnel up -d --build
 | `pnpm inspect:obstacles` | Lists trees, lamps, furniture and parked cars that stand on a roadway |
 | `pnpm people` | Packs the people and their movements into `public/people/` |
 | `pnpm facades` | Measures wall colors building by building. Takes a while, and continues where it stopped |
-| `pnpm murals` | Paints the murals of El Búho Azul and The Groove House, which `pnpm models` puts on their walls |
+| `pnpm murals` | Paints the murals of El Búho Azul, The Groove House and Cherry Club, which `pnpm models` puts on their walls |
 | `pnpm models` | Exports the Blender models to `public/models/` (needs `blender` in the path) |
 
 Delete a file from `.cache/` to download that source again. Keep `.cache/facade-colors.json`: it is the slow one.

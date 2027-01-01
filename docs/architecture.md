@@ -23,7 +23,7 @@ download     understand                                             write
 
 - `sources/` knows web services and file formats, and nothing about the game.
 - Each part of the city has its folder: `streets`, `bridges`, `buildings`, `facades`, `ground`, `shops`, `landmarks`, `plants`, `barriers`, `furniture` and `parking`.
-- `shops/corrections.json` fixes what the lists of shops get wrong. Every correction names the page it comes from.
+- `shops/corrections.json` fixes what the lists of shops get wrong. Every correction names the page it comes from. `shops/send-home.ts` moves each shop to the door of its address, because the points in the lists are often a building or a street away.
 - `geography/` has the shared mathematics: projection, polygons, colors.
 - `build/` writes the files and holds the two commands.
 

@@ -1,13 +1,19 @@
 import type { Point } from '../geography/projection.ts'
 import type { Building } from './buildings.ts'
 
+export interface Opening {
+  /** Convex. */
+  ring: Point[]
+  /** Height of a front that is taller than the usual ground floor. */
+  top?: number
+}
+
 /** Takes away the walls that stand in the way of the bars with an inside, and leaves the floors above. */
-export function openGroundFloors(buildings: Building[], openings: Point[][]): Building[] {
+export function openGroundFloors(buildings: Building[], openings: Opening[]): Building[] {
   return buildings.map((building) => openings.reduce(openOne, building))
 }
 
-/** `opening` is convex. */
-function openOne(building: Building, opening: Point[]): Building {
+function openOne(building: Building, { ring: opening, top = 0 }: Opening): Building {
   const [outer, ...courtyards] = building.rings
   const alreadyOpen = new Set(building.passages)
   const ring: Point[] = []
@@ -27,7 +33,9 @@ function openOne(building: Building, opening: Point[]): Building {
       if ((1 - end) * length > 0.05) ring.push(at(end))
     }
   })
-  return isTouched ? { ...building, rings: [ring, ...courtyards], passages } : building
+  if (!isTouched) return building
+  const floors = top > building.height / building.floors ? Math.max(Math.floor(building.height / top), 1) : building.floors
+  return { ...building, floors, rings: [ring, ...courtyards], passages }
 }
 
 /** The part of a wall that lies within a convex ring, as shares of its length. */

@@ -6,6 +6,11 @@
   { "listed": "Prénatal", "closed": true, "source": "https://www.pontevedraviva.com/es/general/primaprix-desembarca-pontevedra-primer-supermercado-outlet_522034_102.html" },
   { "listed": "Pub Fetiche", "closed": true, "source": "https://www.paxinasgalegas.es/pubs-pontevedra-443ep_295ay.html" },
   { "listed": "MoMa Music Hall", "closed": true, "source": "https://www.paxinasgalegas.es/pubs-pontevedra-443ep_295ay.html" },
+  { "listed": "Pub Otto", "address": "Rúa Licenciado Francisco de Paula Cousiño 12", "source": "https://www.paxinasgalegas.es/otto-686795em.html" },
+  { "listed": "Burger King", "listedIn": "CURROS", "address": "Rúa Don Gonzalo 1", "source": "https://restaurantguru.com/Burger-King-Pontevedra" },
+  { "listed": "Taberna Zentola", "utm": [529062.2, 4697861.1], "reach": 8, "source": "https://www.paxinasgalegas.es/taberna-zentola-249548em.html" },
+  { "listed": "Momu Fack", "name": "Momu Facker", "utm": [529016.2, 4697820.5], "reach": 4, "source": "https://www.turismo.gal/recurso/-/detalle/230929000447/momu-facker?langId=en_US&tp=1001549&ctre=40000240" },
+  { "listed": "Café bar La Cueva", "name": "La Cueva", "address": "Rúa Mariscal Pardo de Cela 5", "source": "https://www.paxinasgalegas.es/la-cueva-640126em.html" },
   { "name": "Rilly", "trade": "fashion", "utm": [529391.9975, 4697656.338], "source": "https://www.pontevedraviva.com/es/especial/2026-pontevedra-capital-escaparates-tiendas-revolucion-comercial_524053_102.html" },
   { "name": "Hunter Smash", "trade": "restaurant", "utm": [529135.207, 4697934.452], "source": "https://www.paxinasgalegas.es/hunter-smash-724283em.html" }
 ]

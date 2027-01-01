@@ -1,6 +1,7 @@
 """Ánimas, Enfesta de San Telmo 6: a rock bar on the ground floor of a stone house, with a wooden terrace.
 
-The front with its carved sign, the chequered floor, the white counter, the shelves that follow the slope of the stairs
+It looks west over Rúa do Barón. The terrace lies below the street behind a granite kerb, with steps down to it, and the
+pavement climbs as a ramp past the last window. The front with its carved sign, the chequered floor, the white counter, the shelves that follow the slope of the stairs
 and the board of guitar picks follow the bar's own photos. How the room is laid out is a guess.
 """
 from math import cos, pi, sin
@@ -21,13 +22,16 @@ from shapes.solids import beam, box, lathe
 from shapes.stonework import ashlar
 from shapes.walls import panel
 
-WIDTH = 7.26
-INSIDE = [(0.35, 0.5), (6.7, 0.5), (4.5, 10.3), (-1.2, 10.1)]
+WIDTH = 10.95
+INSIDE = [(0.35, 0.5), (10.6, 0.5), (11.5, 6.3), (0.6, 6.3)]
 FOOT, FLOOR, CEILING, TOP = -1.5, 0.1, 2.95, 3.66
-DOOR = (2.6, 4.1, 2.5)
-WINDOWS = (0.9, 6.05)
+DOOR = (3.3, 4.7, 2.5)
+WINDOWS = (1.25, 6.75, 9.4)
+# The terrace: how far it reaches, where the ramp starts, and where the steps are. The street climbs beside it.
+KERB, RAMP, STEPS, CLIMB = -2.1, 8.3, (4.9, 6.2), 0.033
 COUNTER = (0.2, 4.1, 2.5, 3.1)
 SLOPE = (2.1, 5.3, 2.95, 0.75)
+SHELVES_END = 5.7
 
 STONE = srgb("b3a68f")
 JOINTS = srgb("8b7f6b")
@@ -38,7 +42,7 @@ CREAM, YELLOW = srgb("ecdcb0"), srgb("d9a84e")
 OXBLOOD = srgb("5a231c")
 WARM, AMBER, RED = (1.0, 0.68, 0.36), (1.0, 0.5, 0.16), (1.0, 0.14, 0.06)
 
-BAR = Bar("Ánimas", [], (-97.82, -399.21), (-90.57, -398.76), door=(DOOR[0] + DOOR[1]) / 2)
+BAR = Bar("Ánimas", [], (-98.97, -410.1), (-97.82, -399.21), door=0.5)
 BACK = beside(INSIDE[3], INSIDE[2])
 
 
@@ -46,6 +50,7 @@ def build():
     frame = BAR.frame()
     outside, room, glow = (Model(frame=frame.frame) for _ in range(3))
     front(outside)
+    paving(outside)
     terrace(outside)
     lights = Lights(room, (0.1, 0.075, 0.055))
     inside(room, glow, lights)
@@ -73,10 +78,48 @@ def front(model):
     model.face([(left, -0.03, lintel), (left, 0.5, lintel), (right, 0.5, lintel), (right, -0.03, lintel)], STONE)
     model.face([(left, -0.2, FLOOR), (right, -0.2, FLOOR), (right, 0.5, FLOOR), (left, 0.5, FLOOR)], STONE)
     model.face([(left, -0.2, FOOT), (right, -0.2, FOOT), (right, -0.2, FLOOR), (left, -0.2, FLOOR)], STONE)
-    sign(model, 4.75, 1.86)
-    for u in (0.95, 4.2, 6.9):
+    sign(model, 5.5, 1.86)
+    menu_board(model, 2.55)
+    for u in (2.0, 5.55, 8.1):
         lantern(model.at(u, -0.03, 2.72))
-    box(model, (4.35, -0.16, 2.5), (4.58, -0.06, 2.64), BLACK, underside=True)
+    box(model, (5.15, -0.16, 2.5), (5.38, -0.06, 2.64), BLACK, underside=True)
+
+
+def menu_board(model, u):
+    """Drinks in chalk beside the door."""
+    box(model, (u - 0.5, -0.08, 1.05), (u + 0.5, 0, 2.5), BLACK, underside=True)
+    for i in range(14):
+        for side in (-0.24, 0.24):
+            panel(model, rectangle(0.36 - 0.04 * (i * 5 % 4), 0.025, u + side, 1.2 + i * 0.085), srgb("c9c6bb"), 0.085)
+
+
+def street(u):
+    """Height of the street along the kerb."""
+    return 0.02 + CLIMB * u
+
+
+def paving(model):
+    """Granite slabs below the street, the kerb that holds it back, and the ramp up to it."""
+    slab, seam, kerbstone = srgb("a5a296"), srgb("827f75"), srgb("a9a08d")
+    end = street(WIDTH)
+    level = lambda u: 0 if u < RAMP else end * (u - RAMP) / (WIDTH - RAMP)
+    stops = [0, 1.05, 2.1, 3.15, 4.2, 5.25, 6.3, 7.35, RAMP, 9.2, 10.1, WIDTH]
+    for a, b in zip(stops, stops[1:]):
+        for v0, v1 in ((KERB, -1.05), (-1.05, 0.2)):
+            model.face([(a, v0, level(a) - 0.012), (b, v0, level(b) - 0.012), (b, v1, level(b) - 0.012), (a, v1, level(a) - 0.012)], seam)
+            model.face([(x, y, level(x)) for x, y in ((a + 0.01, v0 + 0.01), (b - 0.01, v0 + 0.01), (b - 0.01, v1 - 0.01), (a + 0.01, v1 - 0.01))], slab)
+    stones = [(0.0, 1.5), (1.53, 3.2), (3.23, STEPS[0]), (STEPS[1], 7.6), (7.63, 9.1), (9.13, WIDTH)]
+    for a, b in stones:
+        low, high = street(a) + 0.09, street(b) + 0.09
+        corners = [(a, KERB - 0.3), (b, KERB - 0.3), (b, KERB + 0.04), (a, KERB + 0.04)]
+        top = [(x, y, low if x == a else high) for x, y in corners]
+        model.face(top, kerbstone)
+        for (p, q) in zip(top, top[1:] + top[:1]):
+            model.face([(p[0], p[1], -0.7), (q[0], q[1], -0.7), q, p], kerbstone)
+    left, right = STEPS
+    rise = street((left + right) / 2)
+    box(model, (left, KERB - 0.3, -0.7), (right, KERB + 0.04, rise), kerbstone)
+    box(model, (left, KERB + 0.04, -0.7), (right, KERB + 0.4, rise / 2), kerbstone)
 
 
 def sign(model, u, v):
@@ -108,8 +151,7 @@ def terrace(model):
             beam(at, (s * 0.3, -0.3, 0.72), (s * 0.3, 0.3, 0), 0.04, TEAK, caps=False)
             beam(at, (s * 0.3, 0.3, 0.72), (s * 0.3, -0.3, 0), 0.04, TEAK, caps=False)
             folding_chair(model.at(u + s * 0.72, v, 0, 90 * s))
-    u, v = TABLES[0]
-    parasol = model.at(u - 0.1, v + 0.5)
+    parasol = model.at(2.45, -1.2)
     beam(parasol, (0, 0, 0), (0, 0, 2.55), 0.05, TEAK)
     box(parasol, (-0.25, -0.25, 0), (0.25, 0.25, 0.07), IRON)
     corners = [(-1.25, -1.25), (1.25, -1.25), (1.25, 1.25), (-1.25, 1.25)]
@@ -131,7 +173,7 @@ def folding_chair(model):
         beam(model, (-0.21, y, z), (0.21, y, z), 0.04, TEAK)
 
 
-TABLES = ((0.75, -1.1), (5.6, -1.1), (7.9, -1.2))
+TABLES = ((1.15, -0.55), (1.3, -1.6), (3.6, -1.6), (7.3, -1.6))
 
 
 def inside(room, glow, lights):
@@ -149,15 +191,15 @@ def inside(room, glow, lights):
     tiled_floor(room, INSIDE, FLOOR, 0.46, (srgb("2c2624"), srgb("9a5f3f")))
     flat_ceiling(room, INSIDE, CEILING, srgb("e7d3a6"))
     for i in range(6):
-        v = 1.4 + i * 1.6
-        beam(room, (INSIDE[0][0] - v * 0.16, v, CEILING - 0.07), (INSIDE[1][0] - (v - 0.5) * 0.224, v, CEILING - 0.07), 0.17, DARK_WOOD)
+        u = 1.3 + i * 1.7
+        beam(room, (u, INSIDE[0][1], CEILING - 0.07), (u, INSIDE[2][1], CEILING - 0.07), 0.17, DARK_WOOD)
     for u in WINDOWS:
         panes(room, glow, front_wall, at(u))
         lights.bulb((u, 1.1, 1.8), WARM, 0.5, 0.7)
     back_bar(room, glow, lights, back, back_length)
     counter(room, glow, lights, back)
-    photos(right_wall, 5.2, 7.6, 1.4, 2.35, 0.012, 3)
-    photos(left_wall, 5.6, 6.9, 1.2, 2.3, 0.06, 8)
+    photos(right_wall, 4.2, 5.6, 1.4, 2.35, 0.012, 3)
+    photos(left_wall, 3.3, 4.8, 1.2, 2.3, 0.06, 8)
     for s, color in ((1.2, "1f1f22"), (2.2, "8f1d1a"), (3.2, "20262f")):
         poster(right_wall, s + 0.5, 1.45, srgb(color))
     for u, v in SEATS:
@@ -168,12 +210,12 @@ def inside(room, glow, lights):
         pipe(room, [(u, v, 2.28), (u, v, CEILING)], 0.008, BLACK, sides=3)
         lathe(room.at(u, v, 2.05), [(0.17, 0), (0.05, 0.2), (0, 0.22)], 12, srgb("7a1f18"))
         lathe(glow.at(u, v, 2.03), [(0, 0), (0.05, 0.03), (0.04, 0.09), (0, 0.11)], 8, srgb("ffdf9c"))
-    loudspeaker(room.at(5.7, 1.05, 2.1, 200), 0.34, 0.55, 0.3)
-    loudspeaker(room.at(-0.55, 8.6, 2.1, 290 - 180), 0.34, 0.55, 0.3)
-    lights.tube([(0.6, 3.2, 2.7), (5.0, 3.2, 2.7)], WARM, 0.55, 1.5)
+    loudspeaker(room.at(10.2, 1.0, 2.1, 200), 0.34, 0.55, 0.3)
+    loudspeaker(room.at(6.5, 5.9, 2.1, 0), 0.34, 0.55, 0.3)
+    lights.tube([(1.0, 2.9, 2.7), (10.2, 2.9, 2.7)], WARM, 0.55, 1.5)
 
 
-SEATS = ((1.15, 2.1), (5.25, 2.1), (0.75, 5.0), (4.55, 5.5))
+SEATS = ((1.3, 1.5), (7.0, 1.6), (9.5, 1.7), (7.3, 4.6), (10.1, 4.5))
 
 
 def panes(room, glow, wall, u):
@@ -194,7 +236,7 @@ def slope_at(s):
 def back_bar(room, glow, lights, wall, length):
     """Dark shelves under the stairs that climb to the flats, and painted stripes above them."""
     start, end, high, low = SLOPE
-    count = 22
+    count = 38
     for i in range(count):
         a, b = length * i / count, length * (i + 1) / count
         panel(wall, [(a, FLOOR), (b, FLOOR), (b, CEILING), (a, CEILING)], (CREAM, YELLOW)[i % 2], 0)
@@ -215,9 +257,9 @@ def back_bar(room, glow, lights, wall, length):
     box(wall, (2.45, -0.5, 1.05), (2.95, -0.44, 1.42), BLACK, underside=True)
     panel(lit, rectangle(0.45, 0.31, 2.7, 1.08), srgb("dff0ff"), 0.505)
     chalkboard(wall, 3.55, 2.3)
-    box(wall, (4.05, -0.22, 2.42), (length - 0.05, 0, 2.46), DARK_WOOD, underside=True)
-    bottles(wall, 4.15, length - 0.15, -0.11, 2.46, 77)
-    guitar_picks(wall, length)
+    box(wall, (4.05, -0.22, 2.42), (SHELVES_END, 0, 2.46), DARK_WOOD, underside=True)
+    bottles(wall, 4.15, SHELVES_END - 0.1, -0.11, 2.46, 77)
+    guitar_picks(wall)
     lights.bulb((*BACK(4.4, 1.0), 2.4), WARM, 1.1, 1.0)
 
 
@@ -228,9 +270,9 @@ def chalkboard(wall, u, v):
         panel(wall, rectangle(0.46 - 0.05 * (i * 3 % 4), 0.018, u - 0.02, v + 0.1 + i * 0.075), (srgb("e88fa0"), WHITE, srgb("f0d070"))[i % 3], 0.06)
 
 
-def guitar_picks(wall, length):
+def guitar_picks(wall):
     """A green triangle under the shelf, covered with picks left by the bands that played in town."""
-    left, right, top = 4.0, length - 0.08, 2.2
+    left, right, top = 4.0, SHELVES_END - 0.08, 2.2
     foot = lambda s: top - 0.95 * (s - left) / (right - left)
     panel(wall, [(left, top), (right, foot(right)), (right, top)], srgb("5f9a62"), 0.03)
     colors = [srgb(code) for code in ("f2f0ea", "1e1e22", "c93a32", "e6b93c", "3a7fc0", "e07a2f", "7a3d8c")]
@@ -280,7 +322,7 @@ def counter(room, glow, lights, wall):
         lights.bulb((*BACK(s, far - 0.1), 2.2), WARM, 1.35, 0.65)
         lathe(glow.at(*BACK(s, far - 0.1), 2.26), [(0, 0), (0.06, 0.04), (0.05, 0.12), (0, 0.15)], 8, srgb("ffe2a6"))
         pipe(room, [(*BACK(s, far - 0.1), 2.4), (*BACK(s, far - 0.1), CEILING)], 0.008, BLACK, sides=3)
-    lights.bulb((3.9, 8.6, 1.9), RED, 0.9, 0.9)
+    lights.bulb((8.8, 5.4, 1.9), RED, 0.9, 0.9)
 
 
 def walkable():
@@ -288,7 +330,10 @@ def walkable():
     BAR.opening([(-0.1, -0.3), (WIDTH + 0.1, -0.3), (WIDTH + 0.1, 0.25), (-0.1, 0.25)])
     BAR.room(INSIDE, FLOOR, CEILING, [1.0, 0.72, 0.5])
     BAR.floor(*((*p, FLOOR) for p in INSIDE))
-    BAR.floor((left, -0.7, 0.02), (right, -0.7, 0.02), (right, 0.5, FLOOR), (left, 0.5, FLOOR))
+    BAR.dig([(0, KERB), (WIDTH, KERB), (12.0, 6.9), (0.3, 6.7)])
+    BAR.floor((left, -0.35, 0.02), (right, -0.35, 0.02), (right, 0.5, FLOOR), (left, 0.5, FLOOR))
+    BAR.floor((0, KERB, 0), (RAMP, KERB, 0), (RAMP, 0.1, 0), (0, 0.1, 0))
+    BAR.floor((RAMP, KERB, 0), (WIDTH + 0.2, KERB, street(WIDTH)), (WIDTH + 0.2, 0.1, street(WIDTH)), (RAMP, 0.1, 0))
     middle = 0.25
     BAR.partition((0, middle), (left, middle), FOOT, TOP)
     BAR.partition((right, middle), (WIDTH, middle), FOOT, TOP)
@@ -304,7 +349,9 @@ def walkable():
     BAR.patron(*BACK(1.6, 1.3), FLOOR, BACK(1.8, 4))
     for s in (0.7, 1.5, 2.4, 3.3):
         BAR.patron(*BACK(s, COUNTER[3] + 0.5), FLOOR, BACK(s + 0.1, 2))
-    for u, v, towards in ((2.0, 2.9, (1.2, 2.2)), (4.3, 2.9, (5.2, 2.2)), (1.6, 4.5, (0.8, 5)), (3.6, 4.9, (4.5, 5.5)), (2.5, 4.2, (1.6, 4.5)), (3.1, 3.4, (4.3, 2.9)), (3.9, 7.2, (3.4, 6.2)), (3.3, 6.3, (3.9, 7.2))):
+    for u, v, towards in ((6.0, 2.4, (7, 1.6)), (8.3, 2.6, (7.3, 4.6)), (8.6, 3.2, (8.3, 2.6)), (6.2, 4.4, (7.3, 4.6)), (8.7, 5.3, (10.1, 4.5)), (5.6, 1.5, (6.0, 2.4)), (2.5, 1.9, (1.3, 1.5))):
         BAR.patron(u, v, FLOOR, towards)
-    for u, v, towards in ((2.3, -1.6, (1.3, -1.6)), (4.5, -1.3, (4.3, -2.3)), (4.2, -2.3, (4.5, -1.3)), (6.8, -2.3, (6.5, -1.5)), (1.7, -2.5, (2.3, -1.6))):
+    for u, v, towards in ((5.6, -0.9, (6.8, -0.6)), (2.45, -0.5, (1.2, -0.6))):
         BAR.patron(u, v, 0.0, towards)
+    for u, v, towards in ((3.2, -3.0, (4.0, -3.2)), (4.0, -3.2, (3.2, -3.0)), (7.0, -2.9, (7.2, -1.6))):
+        BAR.patron(u, v, street(u), towards)

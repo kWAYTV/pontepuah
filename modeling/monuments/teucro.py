@@ -1,5 +1,5 @@
-"""Teucro the archer, legendary founder of the city, holding up his bow. He stands on the corner tower of the old
-Café Moderno, so the game must place him on the roof."""
+"""Teucro the archer, legendary founder of the city, holding up his bow. He stands on the clock tower
+of Afundación."""
 from mathutils import Vector
 
 from monuments.bronze import STONE_PALE, VERDIGRIS
@@ -12,8 +12,8 @@ from shapes.palette import srgb
 from shapes.patina import aged
 from shapes.solids import ellipsoid, lathe
 
-SPOT = Spot(42.429149, -8.645935, 330, 0.6, 3.6)
-SCALE = 1.7
+SPOT = Spot(42.429125, -8.645928, 270, 0.6, 4.7, above=28.9)
+SCALE = 2.2
 METAL = srgb("4d6a60")
 
 

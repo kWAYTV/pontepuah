@@ -3,6 +3,7 @@ import type { PlaceKind, Trade } from '../../city-format/city.ts'
 import { center } from '../geography/polygon.ts'
 import { fromLatLon, type LatLon, type Point } from '../geography/projection.ts'
 import type { MapElement, Tags } from '../sources/openstreetmap.ts'
+import { tradeOfTags } from './shop-trades.ts'
 import type { Shop } from './shops.ts'
 
 export interface Place extends Point {
@@ -25,12 +26,13 @@ const KIND_OF_TRADE: Partial<Record<Trade, PlaceKind>> = {
   pharmacy: 'service',
 }
 
+/** Shops come from their own list, which knows better where their doors are. */
 export function readPlaces(elements: MapElement[], shops: Shop[]): Place[] {
   const places = new Map<string, Place>()
   for (const element of elements) {
     const { tags } = element
     const name = tags && nameOf(tags)
-    if (!tags || !name) continue
+    if (!tags || !name || tradeOfTags(tags)) continue
     const kind = kindOf(tags)
     const position = positionOf(element)
     if (!kind || !position || !isInsideArea(position.x, position.z)) continue
